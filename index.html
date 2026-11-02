@@ -1,0 +1,346 @@
+<!doctype html><html lang="lt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>Serviso programos pavyzdys</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Public+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: app shell – dark top bar with the service name and tabs, light work surface below; cards per car like job tickets on a board */
+:root {
+  --bg: #eef0f2; --surface: #ffffff; --ink: #1c2329; --soft: #56616b; --line: #d6dbe0;
+  --bar: #1c2329; --bar-ink: #f3f1ec; --bar-soft: #9aa5af;
+  --accent: #e0701f; --accent-ink: #b4570f; --accent-bg: #fbeadb;
+  --wait: #7a5c00; --wait-bg: #fff1c7; --work: #1d5ea8; --work-bg: #dfeafa; --ready: #22744a; --ready-bg: #dcf1e4; --done: #56616b; --done-bg: #e6e9ec;
+  --display: "Oswald", "Arial Narrow", sans-serif;
+  --body: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #14181c; --surface: #1d2328; --ink: #e9ecef; --soft: #9aa5af; --line: #323b43;
+  --bar: #0d1013; --bar-ink: #f3f1ec; --bar-soft: #87929c;
+  --accent: #f08a3e; --accent-ink: #f5a265; --accent-bg: #3a2616;
+  --wait: #f1cf6b; --wait-bg: #3a3114; --work: #8ab8f0; --work-bg: #1a2b40; --ready: #7fd3a3; --ready-bg: #173225; --done: #a3adb6; --done-bg: #272e34; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #14181c; --surface: #1d2328; --ink: #e9ecef; --soft: #9aa5af; --line: #323b43;
+  --bar: #0d1013; --bar-ink: #f3f1ec; --bar-soft: #87929c;
+  --accent: #f08a3e; --accent-ink: #f5a265; --accent-bg: #3a2616;
+  --wait: #f1cf6b; --wait-bg: #3a3114; --work: #8ab8f0; --work-bg: #1a2b40; --ready: #7fd3a3; --ready-bg: #173225; --done: #a3adb6; --done-bg: #272e34; color-scheme: dark }
+* { box-sizing: border-box }
+body { background: var(--bg); color: var(--ink); font: 15px/1.5 var(--body) }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bar) }
+.in { max-width: 1080px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)) }
+header { background: var(--bar); color: var(--bar-ink); position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5 }
+header .in { padding-block: 12px 0; display: grid; gap: 10px }
+.brand { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap }
+.brand b { font: 700 1.3rem/1 var(--display); letter-spacing: .02em; text-transform: uppercase }
+.brand span { color: var(--bar-soft); font-size: .8rem }
+nav { display: flex; gap: 4px; overflow-x: auto }
+nav button { flex: none; background: none; border: 0; color: var(--bar-soft); font: 600 .92rem var(--body); padding: 10px 14px; border-bottom: 3px solid transparent; cursor: pointer }
+nav button[aria-current="true"] { color: var(--bar-ink); border-bottom-color: var(--accent) }
+main .in { padding-block: 20px 64px; display: grid; gap: 18px }
+.demo { background: var(--accent-bg); color: var(--ink); border-radius: 8px; padding: 10px 14px; font-size: .85rem }
+h1 { font: 600 1.6rem/1.15 var(--display); text-transform: uppercase; margin: 0; text-wrap: balance }
+h2 { font: 600 1.1rem/1.2 var(--display); text-transform: uppercase; letter-spacing: .02em; margin: 0 }
+.row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap }
+.row.between { justify-content: space-between }
+.btn { border: 0; border-radius: 8px; padding: 10px 16px; font: 600 .92rem var(--body); cursor: pointer; background: var(--ink); color: var(--surface) }
+.btn.acc { background: var(--accent); color: #1c2329 }
+.btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line) }
+.btn.sm { padding: 6px 10px; font-size: .82rem }
+button:focus-visible, input:focus, select:focus { outline: 2px solid var(--accent); outline-offset: 1px }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px }
+.stat { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px }
+.stat b { display: block; font: 700 1.7rem/1 var(--display); font-variant-numeric: tabular-nums }
+.stat span { font-size: .8rem; color: var(--soft) }
+.board { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px }
+.car { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: grid; gap: 8px; cursor: pointer; text-align: left; font: inherit; color: inherit }
+.car:hover { border-color: var(--accent) }
+.plate { font: 700 1.25rem/1 var(--display); letter-spacing: .08em; border: 2px solid var(--ink); border-radius: 5px; padding: 4px 8px; display: inline-block; background: var(--surface) }
+.meta { color: var(--soft); font-size: .85rem }
+.pill { display: inline-block; border-radius: 999px; padding: 2px 10px; font-size: .78rem; font-weight: 600 }
+.s-laukia { background: var(--wait-bg); color: var(--wait) }
+.s-daroma { background: var(--work-bg); color: var(--work) }
+.s-paruošta { background: var(--ready-bg); color: var(--ready) }
+.s-atsiimta { background: var(--done-bg); color: var(--done) }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px; display: grid; gap: 14px; min-width: 0 }
+.two { display: grid; grid-template-columns: 1.3fr 1fr; gap: 18px; align-items: start }
+label.f { display: grid; gap: 4px; font-size: .85rem; font-weight: 600 }
+input, select { width: 100%; font: 15px var(--body); color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px }
+input.big { font: 700 1.6rem var(--display); letter-spacing: .1em; text-transform: uppercase }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px }
+.found { background: var(--ready-bg); color: var(--ink); border-radius: 8px; padding: 10px 12px; font-size: .88rem }
+.chips { display: flex; flex-wrap: wrap; gap: 6px }
+.chip { border: 1px dashed var(--line); background: var(--bg); color: var(--ink); border-radius: 8px; padding: 7px 10px; font: 500 .85rem var(--body); cursor: pointer }
+.chip:hover { border-color: var(--accent); border-style: solid }
+.lines { width: 100%; border-collapse: collapse; font-size: .9rem }
+.lines td { padding: 8px 4px; border-bottom: 1px solid var(--line); vertical-align: middle }
+.lines td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums }
+.lines tr.total td { font-weight: 700; border-bottom: 0; font-size: 1rem }
+.x { background: none; border: 0; color: var(--soft); cursor: pointer; font-size: 1rem; padding: 2px 6px }
+.statusbar { display: flex; gap: 6px; flex-wrap: wrap }
+.statusbar button { border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 8px; padding: 7px 12px; font: 600 .82rem var(--body); cursor: pointer }
+.statusbar button[aria-pressed="true"] { background: var(--ink); color: var(--surface); border-color: var(--ink) }
+.part-st { border: 0; border-radius: 999px; padding: 3px 10px; font: 600 .75rem var(--body); cursor: pointer }
+.invoice { background: #fffefb; color: #1c2329; border-radius: 6px; padding: 24px; box-shadow: 0 10px 30px rgba(0,0,0,.18); display: grid; gap: 12px; font-size: .88rem; min-width: 0 }
+.invoice h3 { margin: 0; font: 700 1.1rem var(--display); letter-spacing: .04em }
+.invoice .sides { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; color: #4a5560 }
+.invoice table { width: 100%; border-collapse: collapse }
+.invoice td, .invoice th { padding: 6px 2px; border-bottom: 1px solid #d6dbe0; text-align: left }
+.invoice .num { text-align: right; font-variant-numeric: tabular-nums }
+.invoice .sum td { font-weight: 700; border-bottom: 2px solid #1c2329 }
+.paid { color: var(--ready); font-weight: 700 }
+.unpaid { color: var(--accent-ink); font-weight: 700 }
+.tablewrap { overflow-x: auto }
+.tbl { width: 100%; border-collapse: collapse; font-size: .9rem; min-width: 560px }
+.tbl th { text-align: left; font-size: .75rem; text-transform: uppercase; letter-spacing: .05em; color: var(--soft); padding: 8px 6px; border-bottom: 1px solid var(--line) }
+.tbl td { padding: 10px 6px; border-bottom: 1px solid var(--line) }
+.toast { position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); background: var(--ink); color: var(--surface); padding: 10px 18px; border-radius: 8px; font-weight: 600; font-size: .9rem; z-index: 20 }
+@media (max-width: 760px) { .two { grid-template-columns: 1fr } .stats { grid-template-columns: repeat(2, 1fr) } .grid2 { grid-template-columns: 1fr } .invoice .sides { grid-template-columns: 1fr } }
+</style>
+
+<header><div class="in">
+  <div class="brand"><b>Jūsų servisas</b><span>Prisijungęs: Meistras · pavyzdys</span></div>
+  <nav id="nav"></nav>
+</div></header>
+<main><div class="in" id="view"></div></main>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+const DARBAI = [
+  ["Aptarnavimas (tepalai, filtrai)", 260], ["Stabdžių kaladėlės", 120], ["Kondicionieriaus pildymas", 60],
+  ["Padangų permontavimas", 60], ["Padangų saugojimas (sezonas)", 30], ["Diagnostika", 30], ["Darbo valanda", 35]
+];
+const ISTORIJA = { "LKT915": { marke: "Renault Master, 2018", klientas: "UAB „Pavyzdys“", tel: "+370 600 11111", paskutinis: "Aptarnavimas, 2026-06-10" } };
+let invoiceNo = 347;
+let cars = [
+  { id: 1, nr: "KLM482", marke: "VW Crafter, 2019", klientas: "UAB „Pavyzdys“", tel: "+370 600 11111", rida: "184 520", st: "daroma", atvyko: "šiandien 08:10",
+    darbai: [["Aptarnavimas (tepalai, filtrai)", 260], ["Stabdžių kaladėlės", 120]], dalys: [["Stabdžių diskai (2 vnt.)", 140, "užsakyta"]], saskaita: null },
+  { id: 2, nr: "HBN207", marke: "Ford Transit Connect, 2017", klientas: "Jonas J.", tel: "+370 600 22222", rida: "231 004", st: "laukia", atvyko: "šiandien 09:30",
+    darbai: [], dalys: [], saskaita: null, pastaba: "Dega check engine, nėra traukos" },
+  { id: 3, nr: "MEZ330", marke: "Skoda Octavia, 2020", klientas: "Rasa R.", tel: "+370 600 33333", rida: "98 200", st: "paruošta", atvyko: "vakar 14:00",
+    darbai: [["Padangų permontavimas", 60], ["Padangų saugojimas (sezonas)", 30]], dalys: [], saskaita: null },
+  { id: 4, nr: "GTR118", marke: "Renault Master, 2016", klientas: "UAB „Statyba“", tel: "+370 600 44444", rida: "302 115", st: "atsiimta", atvyko: "spalio 30",
+    darbai: [["Aptarnavimas (tepalai, filtrai)", 260], ["Kondicionieriaus pildymas", 60]], dalys: [], saskaita: { nr: 347, data: "2026-10-30", apmoketa: false } }
+];
+let padangos = [
+  ["UAB „Pavyzdys“", "KLM482", "235/65 R16C", "Vasarinės", "A-3"], ["Rasa R.", "MEZ330", "205/55 R16", "Vasarinės", "B-1"],
+  ["UAB „Statyba“", "GTR118", "225/65 R16C", "Vasarinės", "A-5"], ["Jonas J.", "HBN207", "195/60 R16C", "Žieminės", "C-2"]
+];
+const LAIKAI = ["9:00", "11:00", "13:00"];
+const UZIMTA = { "2026-11-04": ["9:00"], "2026-11-05": ["9:00", "11:00", "13:00"], "2026-11-06": ["11:00"] };
+let uzklausos = [
+  { id: 101, vardas: "Tomas T.", tel: "+370 600 55555", nr: "JKL640", marke: "Opel Vivaro", beda: "Aptarnavimas, girgžda stabdžiai", diena: "2026-11-04", laikas: "11:00", busena: "nauja" },
+  { id: 102, vardas: "UAB „Pavyzdys“", tel: "+370 600 11111", nr: "LKT915", marke: "Renault Master", beda: "Padangų permontavimas į žiemines", diena: "2026-11-06", laikas: "13:00", busena: "nauja" }
+];
+let view = "darbai", open = null;
+const ST = ["laukia", "daroma", "paruošta", "atsiimta"];
+const ST_LT = { laukia: "Laukia", daroma: "Daroma", paruošta: "Paruošta", atsiimta: "Atsiimta" };
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const eur = n => n.toFixed(2).replace(".", ",") + " €";
+const plate = nr => nr.replace(/^([A-Z]{3})(\d{3})$/, "$1 $2");
+const total = c => c.darbai.reduce((s, d) => s + d[1], 0) + c.dalys.reduce((s, d) => s + d[1], 0);
+function toast(t) { const el = $("#toast"); el.textContent = t; el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => el.hidden = true, 2200); }
+
+function nav() {
+  const naujos = uzklausos.filter(u => u.busena === "nauja").length;
+  const tabs = [["darbai", "Darbai"], ["uzklausos", `Registracijos${naujos ? ` (${naujos})` : ""}`], ["priemimas", "+ Priimti auto"], ["saskaitos", "Sąskaitos"], ["padangos", "Padangos"]];
+  $("#nav").innerHTML = tabs.map(([k, l]) => `<button data-v="${k}" aria-current="${view === k && !open}">${l}</button>`).join("");
+  $("#nav").querySelectorAll("button").forEach(b => b.onclick = () => { view = b.dataset.v; open = null; render(); });
+}
+
+function render() { nav(); const v = open ? lapas() : ({ darbai, priemimas, saskaitos, padangos: padangosView, uzklausos: registracijos }[view])(); $("#view").innerHTML = `<div class="demo">Pavyzdys su išgalvotais duomenimis. Paspaudinėkite: priimkite auto, pridėkite darbų, išrašykite sąskaitą.</div>` + v; bind(); window.scrollTo(0, 0); }
+
+function darbai() {
+  const cnt = st => cars.filter(c => c.st === st).length;
+  return `<div class="row between"><h1>Šiandien servise</h1><button class="btn acc" data-go="priemimas">+ Priimti automobilį</button></div>
+  <div class="stats">${ST.map(s => `<div class="stat"><b>${cnt(s)}</b><span>${ST_LT[s]}</span></div>`).join("")}</div>
+  <div class="board">${cars.map(c => `<button class="car" data-open="${c.id}">
+    <div class="row between"><span class="plate">${plate(c.nr)}</span><span class="pill s-${c.st}">${ST_LT[c.st]}</span></div>
+    <b>${esc(c.marke)}</b><div class="meta">${esc(c.klientas)} · atvyko ${esc(c.atvyko)}</div>
+    <div class="meta">${c.darbai.length + c.dalys.length ? `${c.darbai.length} darb. · ${c.dalys.length} dal. · ${eur(total(c))}` : esc(c.pastaba || "Darbai dar nesurašyti")}</div>
+  </button>`).join("")}</div>`;
+}
+
+function priemimas() {
+  return `<h1>Priimti automobilį</h1>
+  <div class="panel"><label class="f" for="nr">Valstybinis numeris<input class="big" id="nr" placeholder="ABC123" maxlength="7" autocomplete="off"></label>
+  <div id="found" class="meta">Įveskite numerį. Išbandykite <b>LKT915</b> – šis auto jau buvo servise.</div>
+  <div class="grid2">
+    <label class="f" for="marke">Markė, modelis, metai<input id="marke"></label>
+    <label class="f" for="rida">Rida, km<input id="rida" inputmode="numeric"></label>
+    <label class="f" for="klientas">Klientas<input id="klientas"></label>
+    <label class="f" for="tel">Telefonas<input id="tel" inputmode="tel"></label>
+  </div>
+  <label class="f" for="bėda">Kas negerai (kliento žodžiais)<input id="beda" placeholder="pvz. bilda priekis, dega lemputė"></label>
+  <div class="row"><button class="btn ghost" id="foto">Pridėti nuotraukas</button><span class="meta" id="fotoTxt">Telefone atsidaro kamera</span></div>
+  <div class="row"><button class="btn acc" id="priimti">Priimti ir atidaryti remonto lapą</button></div></div>`;
+}
+
+function lapas() {
+  const c = cars.find(x => x.id === open);
+  return `<div class="row"><button class="btn ghost sm" data-go="darbai">← Visi automobiliai</button></div>
+  <div class="row between"><div class="row"><span class="plate">${plate(c.nr)}</span><h1>${esc(c.marke)}</h1></div></div>
+  <div class="meta">${esc(c.klientas)} · ${esc(c.tel)} · rida ${esc(c.rida)} km · atvyko ${esc(c.atvyko)}${c.pastaba ? ` · <b>${esc(c.pastaba)}</b>` : ""}</div>
+  <div class="statusbar">${ST.map(s => `<button data-st="${s}" aria-pressed="${c.st === s}">${ST_LT[s]}</button>`).join("")}</div>
+  <div class="two">
+    <div class="panel">
+      <h2>Remonto lapas</h2>
+      <div><div class="meta" style="margin-bottom:6px">Dažni darbai – vienu paspaudimu:</div>
+      <div class="chips">${DARBAI.map((d, i) => `<button class="chip" data-add="${i}">+ ${esc(d[0])} · ${d[1]} €</button>`).join("")}</div></div>
+      <table class="lines">
+        ${c.darbai.map((d, i) => `<tr><td>${esc(d[0])}</td><td class="num">${eur(d[1])}</td><td><button class="x" data-deld="${i}" aria-label="Pašalinti">✕</button></td></tr>`).join("")}
+        ${c.dalys.map((d, i) => `<tr><td>${esc(d[0])} <button class="part-st ${d[2] === "atvyko" ? "s-paruošta" : "s-laukia"}" data-part="${i}">${d[2]}</button></td><td class="num">${eur(d[1])}</td><td><button class="x" data-delp="${i}" aria-label="Pašalinti">✕</button></td></tr>`).join("")}
+        ${c.darbai.length + c.dalys.length ? `<tr class="total"><td>Iš viso</td><td class="num">${eur(total(c))}</td><td></td></tr>` : `<tr><td class="meta">Darbų dar nėra – spauskite ant darbo viršuje.</td></tr>`}
+      </table>
+      <div class="grid2"><input id="dalis" placeholder="Dalis, pvz. oro filtras"><input id="dkaina" placeholder="Kaina, €" inputmode="decimal"></div>
+      <div class="row"><button class="btn ghost" id="addPart">+ Užsakyti dalį</button><span class="meta">Dalis įtraukiama į tiekėjo užsakymų sąrašą</span></div>
+    </div>
+    <div class="panel">
+      <h2>Sąskaita</h2>
+      ${c.saskaita ? invoiceHtml(c) + `<div class="row"><button class="btn ghost sm" id="paidBtn">${c.saskaita.apmoketa ? "Pažymėti neapmokėta" : "Pažymėti apmokėta"}</button><button class="btn ghost sm" id="sendBtn">Siųsti klientui</button></div>`
+        : `<p class="meta">Kai darbai baigti, sąskaita susidaro iš remonto lapo. Numeris parenkamas automatiškai.</p>
+           <button class="btn acc" id="invBtn" ${c.darbai.length + c.dalys.length ? "" : "disabled"}>Išrašyti sąskaitą</button>`}
+    </div>
+  </div>`;
+}
+
+function invoiceHtml(c) {
+  const rows = [...c.darbai, ...c.dalys.map(d => [d[0], d[1]])];
+  return `<div class="invoice"><div class="row between"><h3>SĄSKAITA FAKTŪRA</h3><b>AV21 Nr. ${c.saskaita.nr}</b></div>
+  <div class="sides"><div><b>Pardavėjas</b><br>Jūsų servisas<br>Ne PVM mokėtojas</div><div><b>Pirkėjas</b><br>${esc(c.klientas)}<br>Auto: ${plate(c.nr)}</div></div>
+  <div class="meta" style="color:#4a5560">Data: ${c.saskaita.data} · Apmokėti per 7 d.</div>
+  <table><tr><th>Paslauga / prekė</th><th class="num">Suma</th></tr>${rows.map(r => `<tr><td>${esc(r[0])}</td><td class="num">${eur(r[1])}</td></tr>`).join("")}
+  <tr class="sum"><td>Iš viso mokėti</td><td class="num">${eur(total(c))}</td></tr></table>
+  <div class="${c.saskaita.apmoketa ? "paid" : "unpaid"}">${c.saskaita.apmoketa ? "Apmokėta" : "Laukiama apmokėjimo"}</div></div>`;
+}
+
+function saskaitos() {
+  const list = cars.filter(c => c.saskaita).sort((a, b) => b.saskaita.nr - a.saskaita.nr);
+  const sum = list.reduce((s, c) => s + total(c), 0), unpaid = list.filter(c => !c.saskaita.apmoketa).reduce((s, c) => s + total(c), 0);
+  return `<div class="row between"><h1>Sąskaitos · lapkritis</h1><button class="btn ghost" id="exportBtn">Failas buhalterei</button></div>
+  <div class="stats"><div class="stat"><b>${list.length}</b><span>Išrašyta</span></div><div class="stat"><b>${eur(sum)}</b><span>Suma</span></div><div class="stat"><b>${eur(unpaid)}</b><span>Neapmokėta</span></div><div class="stat"><b>AV21 ${invoiceNo + 1}</b><span>Kitas numeris</span></div></div>
+  <div class="panel tablewrap"><table class="tbl"><tr><th>Nr.</th><th>Data</th><th>Klientas</th><th>Auto</th><th>Suma</th><th>Būsena</th></tr>
+  ${list.map(c => `<tr><td>AV21 ${c.saskaita.nr}</td><td>${c.saskaita.data}</td><td>${esc(c.klientas)}</td><td>${plate(c.nr)}</td><td>${eur(total(c))}</td><td class="${c.saskaita.apmoketa ? "paid" : "unpaid"}">${c.saskaita.apmoketa ? "Apmokėta" : "Laukiama"}</td></tr>`).join("")}</table></div>`;
+}
+
+const dienaLT = d => { try { return new Date(d + "T12:00:00").toLocaleDateString("lt-LT", { weekday: "long", month: "long", day: "numeric" }); } catch { return d; } };
+const uzimti = d => [...(UZIMTA[d] || []), ...uzklausos.filter(u => u.busena === "patvirtinta" && u.sutarta.diena === d).map(u => u.sutarta.laikas)];
+const laikoMygtukai = (d, pasirinktas, attr) => LAIKAI.map(t => { const uz = uzimti(d).includes(t); return `<button type="button" ${attr}="${t}" aria-pressed="${t === pasirinktas}" ${uz ? "disabled title=\"Užimta\"" : ""} style="${uz ? "opacity:.45;text-decoration:line-through" : ""}">${t}</button>`; }).join("");
+
+function registracijos() {
+  const laukia = uzklausos.filter(u => u.busena !== "patvirtinta");
+  const patv = uzklausos.filter(u => u.busena === "patvirtinta");
+  const card = u => {
+    const laisvas = !uzimti(u.diena).includes(u.laikas);
+    const st = u.busena === "nauja" ? `<span class="pill s-laukia">Nauja</span>` : `<span class="pill s-daroma">Pasiūlytas kitas laikas</span>`;
+    return `<div class="panel" style="gap:10px">
+      <div class="row between"><span class="plate">${plate(u.nr)}</span>${st}</div>
+      <div><b>${esc(u.vardas)}</b> · ${esc(u.tel)}<div class="meta">${esc(u.marke)} · ${esc(u.beda)}</div></div>
+      <div class="found" style="background:var(--bg)">Pageidauja: <b>${dienaLT(u.diena)}, ${u.laikas}</b><br><span class="meta">${laisvas ? "Šis laikas laisvas" : "<b>Šis laikas jau užimtas</b> – pasiūlykite kitą"}</span></div>
+      ${u.busena === "nauja" ? `
+      <label class="f" for="d-${u.id}">Diena<input type="date" id="d-${u.id}" data-day="${u.id}" value="${u.diena}"></label>
+      <div class="statusbar" role="group" aria-label="Laikas" id="s-${u.id}">${laikoMygtukai(u.diena, laisvas ? u.laikas : "", "data-slot-" + u.id)}</div>
+      <div class="row"><button class="btn acc" data-ok="${u.id}">Patvirtinti</button><button class="btn ghost" data-no="${u.id}">Atmesti</button></div>
+      <div class="meta">Pakeitus dieną ar laiką, klientui išsiunčiamas pasiūlymas SMS žinute.</div>`
+      : `<div class="meta">Pasiūlyta: <b>${dienaLT(u.sutarta.diena)}, ${u.sutarta.laikas}</b>. Laukiama kliento atsakymo.</div>
+         <div class="row"><button class="btn ghost sm" data-agree="${u.id}">Klientas sutiko (pavyzdys)</button></div>`}
+    </div>`;
+  };
+  return `<h1>Registracijos iš svetainės</h1>
+  <div class="two">
+    <div style="display:grid;gap:12px;min-width:0">
+      ${laukia.length ? laukia.map(card).join("") : `<div class="panel"><p class="meta">Naujų registracijų nėra. Išbandykite formą dešinėje.</p></div>`}
+      ${patv.length ? `<h2>Patvirtinta</h2>${patv.map(u => `<div class="panel" style="gap:4px"><div class="row between"><span class="plate">${plate(u.nr)}</span><span class="pill s-paruošta">Patvirtinta</span></div><div class="meta">${esc(u.vardas)} · ${dienaLT(u.sutarta.diena)}, ${u.sutarta.laikas} · matosi „Darbai“ sąraše</div></div>`).join("")}` : ""}
+    </div>
+    <div class="panel" style="border:2px dashed var(--line)">
+      <h2>Taip mato klientas jūsų svetainėje</h2>
+      <label class="f" for="w-nr">Automobilio numeris<input id="w-nr" placeholder="ABC123" maxlength="7"></label>
+      <label class="f" for="w-tel">Telefonas<input id="w-tel" inputmode="tel" placeholder="+370"></label>
+      <label class="f" for="w-beda">Ką reikia padaryti?<input id="w-beda" placeholder="pvz. aptarnavimas, padangos"></label>
+      <label class="f" for="w-diena">Pageidaujama diena<input type="date" id="w-diena" value="2026-11-05"></label>
+      <div class="f" style="font-size:.85rem;font-weight:600">Atvykimo laikas</div>
+      <div class="statusbar" role="group" aria-label="Atvykimo laikas" id="w-slots"></div>
+      <div id="w-info" class="meta"></div>
+      <button class="btn acc" id="w-send">Registruotis</button>
+      <div class="meta">Servisas patvirtins arba pasiūlys kitą laiką SMS žinute.</div>
+    </div>
+  </div>`;
+}
+
+function padangosView() {
+  return `<h1>Saugomos padangos</h1><p class="meta">Sezono pradžioje matote, kam skambinti dėl permontavimo.</p>
+  <div class="panel tablewrap"><table class="tbl"><tr><th>Klientas</th><th>Auto</th><th>Dydis</th><th>Sezonas</th><th>Vieta</th></tr>
+  ${padangos.map(p => `<tr><td>${esc(p[0])}</td><td>${plate(p[1])}</td><td>${esc(p[2])}</td><td>${esc(p[3])}</td><td><b>${esc(p[4])}</b></td></tr>`).join("")}</table></div>`;
+}
+
+function bind() {
+  document.querySelectorAll("[data-open]").forEach(b => b.onclick = () => { open = +b.dataset.open; render(); });
+  document.querySelectorAll("[data-go]").forEach(b => b.onclick = () => { view = b.dataset.go; open = null; render(); });
+  if (!open && view === "priemimas") {
+    $("#nr").oninput = e => {
+      const v = e.target.value.toUpperCase().replace(/\s/g, ""); e.target.value = v;
+      const h = ISTORIJA[v];
+      if (h) { $("#found").className = "found"; $("#found").innerHTML = `Šis automobilis jau buvo: <b>${esc(h.paskutinis)}</b>. Duomenys užpildyti.`; $("#marke").value = h.marke; $("#klientas").value = h.klientas; $("#tel").value = h.tel; }
+      else { $("#found").className = "meta"; $("#found").innerHTML = v.length >= 6 ? "Naujas automobilis – įveskite duomenis." : "Įveskite numerį. Išbandykite <b>LKT915</b> – šis auto jau buvo servise."; }
+    };
+    $("#foto").onclick = () => { $("#fotoTxt").textContent = "3 nuotraukos pridėtos (pavyzdys)"; };
+    $("#priimti").onclick = () => {
+      const nr = $("#nr").value.trim(); if (nr.length < 5) { $("#found").className = "found"; $("#found").textContent = "Įveskite valstybinį numerį."; $("#nr").focus(); return; }
+      const c = { id: Date.now(), nr, marke: $("#marke").value || "Nenurodyta", klientas: $("#klientas").value || "Klientas", tel: $("#tel").value || "—", rida: $("#rida").value || "—", st: "laukia", atvyko: "ką tik", darbai: [], dalys: [], saskaita: null, pastaba: $("#beda").value };
+      cars.unshift(c); open = c.id; toast("Automobilis priimtas"); render();
+    };
+  }
+  if (open) {
+    const c = cars.find(x => x.id === open);
+    document.querySelectorAll("[data-st]").forEach(b => b.onclick = () => { c.st = b.dataset.st; toast(c.st === "paruošta" ? "Klientui išsiųsta žinutė: auto paruoštas" : "Būsena: " + ST_LT[c.st]); render(); });
+    document.querySelectorAll("[data-add]").forEach(b => b.onclick = () => { if (c.saskaita) return toast("Sąskaita jau išrašyta"); c.darbai.push([...DARBAI[+b.dataset.add]]); if (c.st === "laukia") c.st = "daroma"; render(); });
+    document.querySelectorAll("[data-deld]").forEach(b => b.onclick = () => { if (c.saskaita) return toast("Sąskaita jau išrašyta"); c.darbai.splice(+b.dataset.deld, 1); render(); });
+    document.querySelectorAll("[data-delp]").forEach(b => b.onclick = () => { if (c.saskaita) return toast("Sąskaita jau išrašyta"); c.dalys.splice(+b.dataset.delp, 1); render(); });
+    document.querySelectorAll("[data-part]").forEach(b => b.onclick = () => { const d = c.dalys[+b.dataset.part]; d[2] = d[2] === "užsakyta" ? "atvyko" : "užsakyta"; render(); });
+    $("#addPart").onclick = () => { const n = $("#dalis").value.trim(), k = parseFloat($("#dkaina").value.replace(",", ".")); if (!n || !(k > 0)) return toast("Įveskite dalį ir kainą"); if (c.saskaita) return toast("Sąskaita jau išrašyta"); c.dalys.push([n, k, "užsakyta"]); toast("Dalis įtraukta į užsakymą"); render(); };
+    const inv = $("#invBtn"); if (inv) inv.onclick = () => { invoiceNo++; c.saskaita = { nr: invoiceNo, data: "2026-11-02", apmoketa: false }; if (c.st !== "atsiimta") c.st = "paruošta"; toast("Sąskaita AV21 Nr. " + invoiceNo + " išrašyta"); render(); };
+    const pb = $("#paidBtn"); if (pb) pb.onclick = () => { c.saskaita.apmoketa = !c.saskaita.apmoketa; render(); };
+    const sb = $("#sendBtn"); if (sb) sb.onclick = () => toast("Pavyzdyje sąskaita nesiunčiama");
+  }
+  if (!open && view === "uzklausos") {
+    const patvirtinti = (u, d, t) => {
+      u.busena = "patvirtinta"; u.sutarta = { diena: d, laikas: t };
+      cars.push({ id: Date.now(), nr: u.nr, marke: u.marke, klientas: u.vardas, tel: u.tel, rida: "—", st: "laukia", atvyko: `${dienaLT(d)}, ${t}`, darbai: [], dalys: [], saskaita: null, pastaba: u.beda });
+    };
+    const slotBind = (box, attr, onPick) => box.querySelectorAll(`[${attr}]`).forEach(b => b.onclick = () => { box.querySelectorAll(`[${attr}]`).forEach(x => x.setAttribute("aria-pressed", x === b)); onPick(b.getAttribute(attr)); });
+    uzklausos.filter(u => u.busena === "nauja").forEach(u => {
+      const attr = "data-slot-" + u.id, box = $("#s-" + u.id);
+      u._t = uzimti(u.diena).includes(u.laikas) ? "" : u.laikas; u._d = u.diena;
+      slotBind(box, attr, t => u._t = t);
+      $("#d-" + u.id).oninput = e => { u._d = e.target.value; u._t = ""; box.innerHTML = laikoMygtukai(u._d, "", attr); slotBind(box, attr, t => u._t = t); };
+    });
+    document.querySelectorAll("[data-ok]").forEach(b => b.onclick = () => {
+      const u = uzklausos.find(x => x.id === +b.dataset.ok);
+      if (!u._d || !u._t) return toast("Pasirinkite dieną ir laisvą laiką");
+      if (u._d === u.diena && u._t === u.laikas) { patvirtinti(u, u._d, u._t); toast(`Klientui išsiųsta SMS: laukiame ${u._d} ${u._t}`); }
+      else { u.busena = "pasiulyta"; u.sutarta = { diena: u._d, laikas: u._t }; toast(`Klientui pasiūlyta: ${u._d} ${u._t}`); }
+      render();
+    });
+    document.querySelectorAll("[data-no]").forEach(b => b.onclick = () => { uzklausos = uzklausos.filter(x => x.id !== +b.dataset.no); toast("Klientui išsiųsta: šiuo metu priimti negalime"); render(); });
+    document.querySelectorAll("[data-agree]").forEach(b => b.onclick = () => { const u = uzklausos.find(x => x.id === +b.dataset.agree); patvirtinti(u, u.sutarta.diena, u.sutarta.laikas); toast("Klientas sutiko – auto suplanuotas"); render(); });
+    let wLaikas = "";
+    const wBox = $("#w-slots");
+    const wSlots = () => {
+      const d = $("#w-diena").value; wLaikas = "";
+      wBox.innerHTML = d ? laikoMygtukai(d, "", "data-w") : "";
+      slotBind(wBox, "data-w", t => { wLaikas = t; $("#w-info").textContent = ""; });
+      const visi = d && LAIKAI.every(t => uzimti(d).includes(t));
+      $("#w-info").innerHTML = visi ? `<b class="unpaid">Ši diena pilna – pasirinkite kitą.</b>` : "Perbraukti laikai jau užimti.";
+    };
+    $("#w-diena").oninput = wSlots; wSlots();
+    $("#w-nr").oninput = e => e.target.value = e.target.value.toUpperCase().replace(/\s/g, "");
+    $("#w-send").onclick = () => {
+      const nr = $("#w-nr").value.trim(), tel = $("#w-tel").value.trim();
+      if (nr.length < 5 || tel.length < 6) return toast("Įveskite numerį ir telefoną");
+      if (!wLaikas) return toast("Pasirinkite atvykimo laiką");
+      uzklausos.unshift({ id: Date.now(), vardas: "Naujas klientas", tel, nr, marke: ISTORIJA[nr]?.marke || "Nenurodyta", beda: $("#w-beda").value || "Nenurodyta", diena: $("#w-diena").value, laikas: wLaikas, busena: "nauja" });
+      toast("Registracija gauta – ji atsirado sąraše kairėje"); render();
+    };
+  }
+  const ex = $("#exportBtn"); if (ex) ex.onclick = () => toast("Tikroje programoje atsisiunčiamas Excel failas");
+}
+render();
+</script>
+</body></html>
