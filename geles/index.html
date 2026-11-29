@@ -3,387 +3,361 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dainius & Irma Flowers</title>
+<title>Dainius & Irma · Icelandic Flowers</title>
+<meta name="description" content="Roses and tulips grown in Iceland's geothermal greenhouses. Wholesale orders by phone: +354 779 2402.">
+<meta property="og:title" content="Dainius & Irma · Icelandic Flowers">
+<meta property="og:description" content="Roses and tulips grown in Iceland's geothermal greenhouses. Wholesale orders by phone.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1530062063719-e2d6fe70d7b8?fm=jpg&q=75&w=1200&h=630&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 /*
-VOICE: warm, confident, family-run grower; calm luxury of fresh flowers
-IDEA: a glowing geothermal greenhouse at the edge of a fjord, like a grower's seed catalogue
-PICTURE: layered SVG scene: mountains, steam, rows of lit glass greenhouses, tulips in front
-COLOUR and TYPE: fjord green dominant, snow white support, tulip coral accent; Fraunces + Inter
-LAYOUT: full-bleed hero scene with title over the sky, then bands: owners, greenhouses, flowers, order, contact
+VOICE: quiet luxury, like a maison de fleurs; few words, much air
+IDEA: a printed luxury flower house lookbook, photography-led
+PICTURE: full-bleed rose photograph under a deep green veil, then editorial photo spreads
+COLOUR and TYPE: bottle green dominant, ivory support, blush accent; Cormorant Garamond + Jost
+LAYOUT: full-screen hero, editorial alternating spreads, fine rules, generous margins
 */
-:root{color-scheme:light dark;
---bg:light-dark(#f5f7f3,#0c1d17);--ink:light-dark(#0f2a21,#eef3ee);--soft:light-dark(#4a6158,#a9bdb3);
---green:light-dark(#14402f,#14402f);--panel:light-dark(#ffffff,#132a21);--line:light-dark(#d8e2dc,#24423a);
---accent:#ff5a4e;--accent2:#ffb3c1;--snow:#f5f7f3}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{--green:#0f2a22;--green2:#163a2f;--ivory:#f7f3ec;--ivory2:#efe8dc;--blush:#e8b9b0;--rose:#b5434f;--ink:#1c1a17;--soft:#6f6a61;--line:#d9d0c1}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:700;line-height:1.05;text-wrap:balance;margin:0}
-h2{font-size:clamp(32px,4.5vw,48px);margin-bottom:14px}
-h3{font-size:22px;font-weight:500}
-p{margin:0 0 12px;max-width:66ch}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--ivory);color:var(--ink);font:300 17px/1.7 Jost,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(38px,5vw,60px)}
+h3{font-size:28px}
+em{font-style:italic;font-family:"Cormorant Garamond",serif}
+p{margin:0 0 14px;max-width:62ch}
 a{color:inherit}
-.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+img{display:block;width:100%;height:100%;object-fit:cover}
+.band{padding:clamp(64px,9vw,140px) max(6vw,18px)}
 .wrap{max-width:1240px;margin:0 auto}
-.lead{font-size:17px;color:var(--soft)}
+.kicker{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:22px;color:var(--rose);margin-bottom:10px}
+.rule{width:64px;height:1px;background:currentColor;opacity:.5;margin:22px 0}
 /* nav */
-nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--green) 92%,transparent);backdrop-filter:blur(8px);color:var(--snow)}
-nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:12px max(5vw,16px);max-width:none}
-.logo{font-family:Fraunces,serif;font-size:20px;font-weight:700;text-decoration:none;display:flex;align-items:center;gap:8px;margin-right:auto}
-.links{display:flex;gap:18px;flex-wrap:wrap}
-.links a{text-decoration:none;font-size:15px;opacity:.9;padding:10px 0}
-.links a:hover{opacity:1;text-decoration:underline}
-.lang{display:flex;border:1px solid #ffffff55;border-radius:99px;overflow:hidden}
-.lang button{background:none;border:0;color:var(--snow);font:600 13px Inter,sans-serif;padding:10px 14px;cursor:pointer;min-height:40px}
-.lang button[aria-pressed=true]{background:var(--snow);color:var(--green)}
+nav{position:fixed;top:0;left:0;right:0;z-index:30;color:var(--ivory);transition:background .4s,color .4s}
+nav.solid{background:rgba(15,42,34,.96);backdrop-filter:blur(10px)}
+nav .in{display:flex;align-items:center;gap:28px;padding:18px max(6vw,18px);flex-wrap:wrap}
+.logo{font-family:"Cormorant Garamond",serif;font-size:26px;font-weight:500;text-decoration:none;margin-right:auto;white-space:nowrap}
+.logo i{color:var(--blush)}
+.links{display:flex;gap:26px}
+.links a{text-decoration:none;font-size:15px;padding:10px 0;opacity:.85}
+.links a:hover{opacity:1}
+.lang{display:flex;gap:2px}
+.lang button{background:none;border:0;color:inherit;font:400 14px Jost,sans-serif;padding:10px 8px;cursor:pointer;opacity:.55;min-height:44px}
+.lang button[aria-pressed=true]{opacity:1;text-decoration:underline;text-underline-offset:6px}
+.navcall{border:1px solid rgba(247,243,236,.6);border-radius:99px;padding:0 20px;min-height:44px;display:inline-flex;align-items:center;text-decoration:none;font-size:15px;white-space:nowrap}
+.navcall:hover{background:var(--ivory);color:var(--green)}
 /* hero */
-.hero{position:relative;background:var(--green);color:var(--snow);overflow:hidden}
-.hero svg{display:block;width:100%;height:clamp(420px,62vh,640px)}
-.heroText{position:absolute;inset:0;padding:clamp(28px,6vw,80px) max(5vw,16px);display:flex;flex-direction:column;justify-content:flex-start}
-.heroText h1{font-size:clamp(40px,6.5vw,76px);max-width:14ch}
-.heroText p{font-size:18px;max-width:42ch;margin-top:16px;color:#e4efe8}
-.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:99px;font-weight:600;text-decoration:none;border:2px solid transparent;cursor:pointer;font-size:16px;font-family:Inter,sans-serif}
-.btn.primary{background:var(--accent);color:#fff}
-.btn.primary:hover{background:#ff3f31}
-.btn.ghost{border-color:#ffffffaa;color:var(--snow);background:transparent}
-.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
-.steam{animation:rise 9s ease-in-out infinite;transform-origin:center}
-.steam:nth-of-type(2){animation-delay:-3s}.steam:nth-of-type(3){animation-delay:-6s}
-@keyframes rise{0%{transform:translateY(10px);opacity:0}40%{opacity:.55}100%{transform:translateY(-60px);opacity:0}}
-@media(prefers-reduced-motion:reduce){.steam{animation:none;opacity:.35}html{scroll-behavior:auto}}
-/* owners */
-.owners{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
-.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.person{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px}
-.person svg{width:64px;height:64px;margin-bottom:10px}
-.person .role{color:var(--soft);font-size:14px;margin-bottom:8px}
-/* greenhouses */
-.gh{background:var(--green);color:var(--snow)}
-.gh .lead{color:#c9dbd1}
-.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:16px;margin-top:28px}
-.feat div{border-top:2px solid #ffffff33;padding-top:16px}
-.feat svg{width:40px;height:40px;margin-bottom:8px}
-.feat p{color:#d6e4dc;font-size:15.5px}
-/* flowers */
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:16px;margin-top:28px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
-.card svg{display:block;width:100%;height:170px}
-.card .in{padding:16px 18px 20px}
-.card .meta{color:var(--soft);font-size:14px}
-.note{font-size:13px;color:var(--soft);margin-top:14px}
-.navcall{background:var(--accent);color:#fff;text-decoration:none;font-weight:600;font-size:14px;padding:0 16px;min-height:40px;display:inline-flex;align-items:center;border-radius:99px}
-.btn.big{min-height:56px;font-size:18px;padding:0 26px}
-.nw{white-space:nowrap}
-.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:16px;margin-top:28px}
-.tier{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:6px}
-.tier.hot{background:var(--green);color:var(--snow);border-color:var(--green)}
-.tier.hot .unit{color:#c9dbd1}
-.qty{font-family:Fraunces,serif;font-size:clamp(34px,4vw,44px);font-weight:700;line-height:1.05;white-space:nowrap}
-.unit{color:var(--soft);font-size:15px;margin-bottom:6px}
-.tier p{flex:1}.tier .btn{align-self:flex-start}
-.card .call{margin-top:auto;padding:0 18px 18px}
-.card .call a{color:var(--accent);font-weight:600;text-decoration:none;display:inline-flex;min-height:44px;align-items:center}
-.fab{position:fixed;right:16px;bottom:16px;z-index:20;display:flex;align-items:center;gap:8px;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;padding:0 20px;min-height:56px;border-radius:99px;box-shadow:0 8px 24px #0005}
-footer{padding-bottom:88px!important}
-.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:16px;margin-top:28px}
-.gallery figure{margin:0;border-radius:18px;overflow:hidden;background:var(--panel);border:1px solid var(--line)}
-.gallery img{display:block;width:100%;height:240px;object-fit:cover;background:var(--line)}
-.card img{display:block;width:100%;height:170px;object-fit:cover;background:var(--line)}
-.gallery figcaption{padding:12px 16px;font-size:15px;font-weight:500}
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:16px;margin-top:28px;border-top:1px solid var(--line);padding-top:22px}
-.facts b{display:block;font-family:Fraunces,serif;font-size:30px;line-height:1.1;margin-bottom:4px}
-.facts span{color:var(--soft);font-size:15px}
-/* calendar */
-.season{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;margin-top:26px}
-.season span{font-size:13px;text-align:center;color:var(--soft)}
-.row{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;align-items:center;margin-top:8px}
-.bar{height:14px;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
-.track{background:var(--line);border-radius:99px;height:14px;overflow:hidden}
+.hero{position:relative;min-height:100svh;color:var(--ivory);display:flex;align-items:flex-end;background:var(--green)}
+.hero img{position:absolute;inset:0}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,42,34,.55) 0%,rgba(15,42,34,.15) 35%,rgba(15,42,34,.85) 100%)}
+.hero .in{position:relative;z-index:1;padding:0 max(6vw,18px) clamp(48px,8vh,96px);width:100%;max-width:1360px;margin:0 auto}
+.hero h1{font-size:clamp(52px,9vw,124px);font-weight:400;max-width:11ch;letter-spacing:-.01em}
+.hero h1 em{color:var(--blush)}
+.hero p{font-size:19px;max-width:44ch;margin-top:20px;color:#efe8dc}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 30px;border-radius:99px;font:400 16px Jost,sans-serif;text-decoration:none;border:1px solid transparent;cursor:pointer;white-space:nowrap}
+.btn.light{background:var(--ivory);color:var(--green)}
+.btn.light:hover{background:var(--blush)}
+.btn.line{border-color:rgba(247,243,236,.7);color:var(--ivory);background:transparent}
+.btn.dark{background:var(--green);color:var(--ivory)}
+.btn.dark:hover{background:var(--rose)}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+.scrollcue{position:absolute;right:max(6vw,18px);bottom:clamp(48px,8vh,96px);z-index:1;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:20px;opacity:.85}
+/* intro */
+.intro{text-align:center}
+.intro p{margin:0 auto;font-family:"Cormorant Garamond",serif;font-size:clamp(28px,3.4vw,42px);line-height:1.25;max-width:26ch;font-weight:400;text-wrap:balance}
+.intro .sig{font-family:Jost,sans-serif;font-size:15px;color:var(--soft);margin-top:26px}
+/* spreads */
+.spread{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
+.spread.rev .ph{order:2}
+.ph{aspect-ratio:4/5;overflow:hidden;background:var(--ivory2)}
+.ph img{transition:transform 1.6s ease}
+.ph:hover img{transform:scale(1.04)}
+.spread .tx p{color:#3d3a35}
+.spec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 28px;margin:26px 0 30px;border-top:1px solid var(--line);padding-top:22px}
+.spec b{display:block;font-weight:400;font-family:"Cormorant Garamond",serif;font-size:24px;line-height:1.1}
+.spec span{font-size:14px;color:var(--soft)}
+.textlink{color:var(--rose);text-decoration:none;font-weight:400;border-bottom:1px solid currentColor;padding:8px 0}
+/* green band */
+.dark{background:var(--green);color:var(--ivory)}
+.dark .kicker{color:var(--blush)}
+.dark p{color:#d8d2c6}
+.owners{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:end}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.person{border-top:1px solid rgba(247,243,236,.3);padding-top:22px}
+.person .mono{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:64px;line-height:1;color:var(--blush)}
+.person .role{font-size:14px;color:#b9b2a5;margin:6px 0 10px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:clamp(48px,7vw,96px);border-top:1px solid rgba(247,243,236,.25);padding-top:30px}
+.facts b{display:block;font-family:"Cormorant Garamond",serif;font-weight:400;font-size:clamp(34px,4vw,48px);line-height:1;color:var(--ivory);margin-bottom:8px}
+.facts span{font-size:15px;color:#b9b2a5}
+/* wholesale */
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(32px,5vw,56px)}
+.head p{color:var(--soft);margin:0}
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
+.tier{padding:34px 28px 30px;border-right:1px solid var(--line);display:flex;flex-direction:column}
+.tier:last-child{border-right:0}
+.tier .n{font-family:"Cormorant Garamond",serif;font-size:clamp(40px,4.4vw,58px);line-height:1;white-space:nowrap}
+.tier .u{color:var(--rose);font-family:"Cormorant Garamond",serif;font-style:italic;font-size:21px;margin:8px 0 14px}
+.tier p{color:#4b4740;flex:1}
+.note{font-size:13px;color:var(--soft);margin-top:22px}
+/* gallery */
+.gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(160px,18vw,260px);gap:12px}
+.gallery figure{margin:0;overflow:hidden;position:relative;background:var(--ivory2)}
+.gallery figure:nth-child(1){grid-column:span 2;grid-row:span 2}
+.gallery figure:nth-child(4){grid-row:span 2}
+.gallery figcaption{position:absolute;left:0;right:0;bottom:0;padding:30px 16px 12px;color:var(--ivory);font-family:"Cormorant Garamond",serif;font-style:italic;font-size:19px;background:linear-gradient(transparent,rgba(15,42,34,.75))}
+/* season */
+.cal{margin-top:clamp(48px,6vw,80px)}
+.mrow,.frow{display:grid;grid-template-columns:150px repeat(12,minmax(0,1fr));gap:4px;align-items:center}
+.mrow span{font-size:13px;color:var(--soft);text-align:center}
+.frow{margin-top:10px}
+.frow b{font-weight:400;font-family:"Cormorant Garamond",serif;font-size:21px}
+.dot{height:8px;border-radius:99px;background:var(--line)}
+.dot.on{background:var(--rose)}
 /* order */
-.order{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,5vw,64px);align-items:start}
-form{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,30px);display:grid;gap:14px}
-label{font-weight:600;font-size:14px;display:grid;gap:6px}
-input,select,textarea{font:16px Inter,sans-serif;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px;width:100%}
-textarea{min-height:100px;resize:vertical}
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.ok{display:none;background:#e3f6ea;color:#14402f;border-radius:12px;padding:14px;font-weight:500}
+.order{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(32px,6vw,96px);align-items:start}
+.bigphone{font-family:"Cormorant Garamond",serif;font-size:clamp(40px,5.6vw,68px);text-decoration:none;white-space:nowrap;display:inline-block;line-height:1.1;margin:10px 0 18px;border-bottom:1px solid var(--line)}
+.bigphone:hover{color:var(--rose)}
+form{display:grid;gap:18px;background:#fff;padding:clamp(24px,4vw,44px);border:1px solid var(--line)}
+form h3{margin-bottom:4px}
+label{font-size:14px;color:var(--soft);display:grid;gap:6px}
+input,select,textarea{font:300 17px Jost,sans-serif;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--line);padding:10px 0;min-height:48px;width:100%;border-radius:0}
+select{appearance:none;background:linear-gradient(45deg,transparent 50%,var(--soft) 50%) right 6px center/7px 7px no-repeat,linear-gradient(-45deg,transparent 50%,var(--soft) 50%) right 0 center/7px 7px no-repeat}
+textarea{min-height:90px;resize:vertical}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.ok{display:none;font-size:15px;padding:14px 16px;background:var(--ivory2)}
 .ok.show{display:block}
 /* contact */
-.contact{background:var(--accent);color:#fff}
-.contact .wrap{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
-.phone{font-family:Fraunces,serif;font-size:clamp(34px,5.5vw,60px);font-weight:700;white-space:nowrap;text-decoration:none}
-.contact .btn{background:#fff;color:#c2281d}
-footer{background:#0a1813;color:#a9bdb3;font-size:14px}
-footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
-.demo{display:inline-block;background:#ffffff1a;border:1px dashed #ffffff55;border-radius:99px;padding:4px 12px;font-size:13px}
-@media(max-width:860px){.owners,.order{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.links{display:none}.navcall{display:none}.duo,.two{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:84px minmax(0,1fr)}.season span:nth-child(even){visibility:hidden}.heroText p{font-size:16px}.hero svg{height:560px}}
+.contact{position:relative;color:var(--ivory);text-align:center;background:var(--green);overflow:hidden}
+.contact img{position:absolute;inset:0;opacity:.35}
+.contact .in{position:relative}
+.contact .bigphone{border-color:rgba(247,243,236,.35);color:var(--ivory)}
+footer{background:#0a1d17;color:#9d978b;font-size:14px;padding:26px max(6vw,18px) 96px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.fab{position:fixed;right:18px;bottom:18px;z-index:40;display:flex;align-items:center;gap:10px;background:var(--green);color:var(--ivory);text-decoration:none;padding:0 22px;min-height:56px;border-radius:99px;box-shadow:0 10px 30px rgba(0,0,0,.25);border:1px solid rgba(247,243,236,.25);font-size:15px}
+.fab:hover{background:var(--rose)}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity 1s ease,transform 1s ease}
+.reveal.vis{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.ph img{transition:none}html{scroll-behavior:auto}}
+@media(max-width:960px){.links{display:none}.spread,.owners,.order{grid-template-columns:minmax(0,1fr)}.spread.rev .ph{order:0}.tiers{grid-template-columns:minmax(0,1fr)}.tier{border-right:0;border-bottom:1px solid var(--line)}.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.gallery figure:nth-child(4){grid-row:span 1}}
+@media(max-width:600px){.navcall{display:none}.duo,.two,.spec{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:minmax(0,1fr)}.mrow,.frow{grid-template-columns:92px repeat(12,minmax(0,1fr))}.mrow span:nth-child(odd){visibility:hidden}.mrow span:first-child{visibility:visible}.scrollcue{display:none}.hero p{font-size:17px}.btn{width:100%}.ph{aspect-ratio:4/4.4}}
 </style>
 </head>
 <body>
 
-<nav aria-label="Main">
-  <div class="wrap">
-    <a class="logo" href="#top">
-      <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M13 3c3 3 4 6 0 10-4-4-3-7 0-10z" fill="#ff5a4e"/><path d="M13 13c4-1 7 0 9 3-4 2-7 1-9-3zM13 13c-4-1-7 0-9 3 4 2 7 1 9-3z" fill="#ffb3c1"/><path d="M13 13v10" stroke="#9fd4b4" stroke-width="2"/></svg>
-      <span>Dainius &amp; Irma</span>
-    </a>
+<nav id="nav" aria-label="Main">
+  <div class="in">
+    <a class="logo" href="#top">Dainius <i>&amp;</i> Irma</a>
     <div class="links">
-      <a href="#about" data-lt="Apie mus">About</a>
-      <a href="#greenhouses" data-lt="Šiltnamiai">Greenhouses</a>
-      <a href="#inside" data-lt="Galerija">Gallery</a>
-      <a href="#flowers" data-lt="Gėlės">Flowers</a>
+      <a href="#collection" data-lt="Kolekcija">Collection</a>
+      <a href="#house" data-lt="Apie mus">The house</a>
       <a href="#wholesale" data-lt="Didmena">Wholesale</a>
-      <a href="#contact" data-lt="Kontaktai">Contact</a>
+      <a href="#gallery" data-lt="Galerija">Gallery</a>
     </div>
-    <a class="navcall" href="tel:+3547792402" data-lt="Skambinti">Call</a>
-    <div class="lang" role="group" aria-label="Language">
-      <button id="btnEn" aria-pressed="true">EN</button>
-      <button id="btnLt" aria-pressed="false">LT</button>
-    </div>
+    <div class="lang" role="group" aria-label="Language"><button id="btnEn" aria-pressed="true">EN</button><button id="btnLt" aria-pressed="false">LT</button></div>
+    <a class="navcall" href="tel:+3547792402">+354 779 2402</a>
   </div>
 </nav>
 
 <header class="hero" id="top">
-  <svg viewBox="0 0 1440 640" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-    <defs>
-      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e3326"/><stop offset=".6" stop-color="#1d5a43"/><stop offset="1" stop-color="#4f8f73"/></linearGradient>
-      <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff7d6" stop-opacity=".95"/><stop offset="1" stop-color="#ffd98a" stop-opacity=".75"/></linearGradient>
-      <linearGradient id="snow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#cfe1d8"/></linearGradient>
-      <g id="house">
-        <path d="M0 60 L0 22 L45 0 L90 22 L90 60 Z" fill="url(#glass)"/>
-        <path d="M45 0 L90 22 L90 60 L45 60 Z" fill="#000" opacity=".08"/>
-        <path d="M0 22 L45 0 L90 22" fill="none" stroke="#fff" stroke-width="2"/>
-        <path d="M15 15v45M30 8v52M45 0v60M60 8v52M75 15v45M0 40h90" stroke="#fff" stroke-opacity=".7" stroke-width="1.2"/>
-        <ellipse cx="45" cy="62" rx="52" ry="5" fill="#0b2a1f" opacity=".35"/>
-      </g>
-      <g id="tulip">
-        <path d="M0 0 v-46" stroke="#3f8a5c" stroke-width="3"/>
-        <path d="M0 -20 q-14 -6 -16 -22 q12 4 16 18z" fill="#4f9b6a"/>
-        <path d="M-9 -48 q0 -16 9 -20 q9 4 9 20 q-9 8 -18 0z"/>
-      </g>
-    </defs>
-    <rect width="1440" height="640" fill="url(#sky)"/>
-    <path d="M0 360 L180 250 L300 300 L470 190 L640 300 L820 210 L1000 290 L1180 180 L1440 300 L1440 640 L0 640Z" fill="#2f6b55"/>
-    <path d="M470 190 L520 225 L500 230 L540 255 L430 225Z M1180 180 L1240 220 L1215 222 L1260 250 L1130 215Z M820 210 L860 238 L790 232Z" fill="url(#snow)"/>
-    <path d="M0 420 L260 360 L520 400 L760 350 L1040 405 L1300 360 L1440 390 L1440 640 L0 640Z" fill="#245a46"/>
-    <g fill="#fff" opacity=".5">
-      <ellipse class="steam" cx="1210" cy="330" rx="40" ry="22"/>
-      <ellipse class="steam" cx="1250" cy="320" rx="28" ry="16"/>
-      <ellipse class="steam" cx="1180" cy="340" rx="30" ry="18"/>
-    </g>
-    <rect x="0" y="460" width="1440" height="180" fill="#1a4a38"/>
-    <g>
-      <use href="#house" x="520" y="400"/><use href="#house" x="625" y="400"/><use href="#house" x="730" y="400"/><use href="#house" x="835" y="400"/><use href="#house" x="940" y="400"/><use href="#house" x="1045" y="400"/><use href="#house" x="1150" y="400"/><use href="#house" x="1255" y="400"/>
-      <g transform="translate(460 445) scale(1.35)"><use href="#house" x="0" y="0"/><use href="#house" x="100" y="0"/><use href="#house" x="200" y="0"/><use href="#house" x="300" y="0"/><use href="#house" x="400" y="0"/><use href="#house" x="500" y="0"/><use href="#house" x="600" y="0"/></g>
-    </g>
-    <rect x="0" y="548" width="1440" height="92" fill="#123a2b"/>
-    <g id="bed"></g>
-  </svg>
-  <div class="heroText">
-    <h1 data-lt="Rožės, tulpės ir kitos gėlės dideliais kiekiais">Roses, tulips and more, in large quantities</h1>
-    <p data-lt="Dainius ir Irma ištisus metus augina gėles Islandijos geoterminiuose šiltnamiuose ir parduoda jas didmenomis – floristams, parduotuvėms, viešbučiams ir renginiams. Užsakymai telefonu.">Dainius and Irma grow flowers all year round in Iceland's geothermal greenhouses and sell them wholesale to florists, shops, hotels and events. Orders by phone.</p>
+  <img src="https://images.unsplash.com/photo-1530062063719-e2d6fe70d7b8?fm=jpg&q=75&w=2000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="Deep red roses" fetchpriority="high">
+  <div class="in">
+    <div class="kicker" style="color:var(--blush)" data-lt="Gėlės iš Islandijos šiltnamių">Flowers from Iceland's greenhouses</div>
+    <h1 data-html-lt="Rožės ir tulpės, <em>užaugintos šiaurėje</em>">Roses and tulips, <em>grown in the north</em></h1>
+    <p data-lt="Dainius ir Irma augina gėles geoterminiuose šiltnamiuose ir tiekia jas didmenomis floristams, viešbučiams ir renginiams.">Dainius and Irma grow flowers in geothermal greenhouses and supply them wholesale to florists, hotels and events.</p>
     <div class="cta">
-      <a class="btn primary big" href="tel:+3547792402"><span data-lt="Skambinkite užsakyti">Call to order</span>&nbsp;·&nbsp;<span class="nw">+354 779 2402</span></a>
-      <a class="btn ghost" href="#wholesale" data-lt="Didmeninė prekyba">Wholesale info</a>
+      <a class="btn light" href="tel:+3547792402"><span data-lt="Skambinti užsakymui">Call to order</span></a>
+      <a class="btn line" href="#collection" data-lt="Peržiūrėti kolekciją">View the collection</a>
     </div>
   </div>
+  <div class="scrollcue" aria-hidden="true">Reykjavík · Ísland</div>
 </header>
 
-<section class="band" id="about">
-  <div class="wrap owners">
-    <div>
-      <h2 data-lt="Šeimos ūkis, kuriam vadovauja Dainius ir Irma">A family farm run by Dainius and Irma</h2>
-      <p class="lead" data-lt="Mūsų gėlės auga ten, kur žiemą saulė pasirodo vos kelioms valandoms. Žemės šiluma ir kruopščiai valdoma šviesa leidžia joms žydėti tada, kai kitur dar sninga.">Our flowers grow where the winter sun shows itself for only a few hours. Heat from the earth and carefully managed light let them bloom while everywhere else is still under snow.</p>
-      <p data-lt="Kiekvieną šiltnamį prižiūrime patys: nuo sodinukų iki supakuotos puokštės. Todėl žinome, kada kiekviena gėlė nuskinta ir kiek laiko ji išliks vazoje.">We look after every greenhouse ourselves, from seedling to packed bunch. That's how we know when each stem was cut and how long it will last in the vase.</p>
+<section class="band intro">
+  <div class="wrap reveal">
+    <p data-lt="Kai žiemą saulė pasirodo vos kelioms valandoms, mūsų rožės ir tulpės žydi po žemės šiluma šildomu stiklu.">When the winter sun shows itself for only a few hours, our roses and tulips bloom under glass warmed by the earth.</p>
+    <div class="sig">Dainius &amp; Irma</div>
+  </div>
+</section>
+
+<section class="band" id="collection" style="padding-top:0">
+  <div class="wrap">
+    <div class="spread reveal">
+      <div class="ph"><img src="https://images.unsplash.com/photo-1725137358947-2eb3d272b185?fm=jpg&q=75&w=1200&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Red roses" loading="lazy"></div>
+      <div class="tx">
+        <div class="kicker" data-lt="Kolekcija I">Collection I</div>
+        <h2 data-lt="Rožės">Roses</h2>
+        <div class="rule"></div>
+        <p data-lt="Ilgi, tvirti stiebai ir sodrūs žiedai, skinami tą pačią dieną, kai iškeliauja pas jus. Sukurtos puokštėms, viešbučių fojė ir didelėms šventėms.">Long, strong stems and deep blooms, cut on the day they leave for you. Made for bouquets, hotel lobbies and grand celebrations.</p>
+        <div class="spec">
+          <div><b data-lt="Visus metus">All year</b><span data-lt="sezonas">season</span></div>
+          <div><b data-lt="Dėžėmis">By the box</b><span data-lt="pakuotė">packing</span></div>
+        </div>
+        <a class="textlink" href="tel:+3547792402" data-lt="Užsakyti rožes telefonu">Order roses by phone</a>
+      </div>
     </div>
-    <div class="duo">
-      <div class="person">
-        <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#14402f"/><text x="32" y="41" text-anchor="middle" font-family="Fraunces,serif" font-size="26" font-weight="700" fill="#f5f7f3">D</text></svg>
-        <h3>Dainius</h3>
-        <div class="role" data-lt="Bendrasavininkis · auginimas ir šiltnamiai">Co-owner · growing &amp; greenhouses</div>
-        <p data-lt="Atsakingas už šiltnamių klimatą, šildymą ir derliaus planą.">Runs the greenhouse climate, heating and the harvest plan.</p>
+    <div class="spread rev reveal" style="margin-top:clamp(64px,9vw,140px)">
+      <div class="ph"><img src="https://images.unsplash.com/photo-1619607736665-d878d6dedf8e?fm=jpg&q=75&w=1200&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Red tulips" loading="lazy"></div>
+      <div class="tx">
+        <div class="kicker" data-lt="Kolekcija II">Collection II</div>
+        <h2 data-lt="Tulpės">Tulips</h2>
+        <div class="rule"></div>
+        <p data-lt="Šiaurės pavasaris, atkeliaujantis anksčiau nei kitur. Ryškios, švarios spalvos ir tvirti žiedai, kurie ilgai išsilaiko vazoje.">A northern spring that arrives before anywhere else. Clear, vivid colours and firm heads that last long in the vase.</p>
+        <div class="spec">
+          <div><b data-lt="Gruodis–gegužė">December–May</b><span data-lt="sezonas">season</span></div>
+          <div><b data-lt="Ryšulėliais">In bunches</b><span data-lt="pakuotė">packing</span></div>
+        </div>
+        <a class="textlink" href="tel:+3547792402" data-lt="Užsakyti tulpes telefonu">Order tulips by phone</a>
       </div>
-      <div class="person">
-        <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#ff5a4e"/><text x="32" y="41" text-anchor="middle" font-family="Fraunces,serif" font-size="26" font-weight="700" fill="#fff">I</text></svg>
-        <h3>Irma</h3>
-        <div class="role" data-lt="Bendrasavininkė · klientai ir prekyba">Co-owner · clients &amp; sales</div>
-        <p data-lt="Rūpinasi floristais, parduotuvėmis ir kiekvienu užsakymu.">Looks after florists, shops and every single order.</p>
-      </div>
+    </div>
+    <div class="cal reveal">
+      <h3 data-lt="Žydėjimo kalendorius">Bloom calendar</h3>
+      <div class="mrow" id="months" style="margin-top:18px"></div>
+      <div id="cal"></div>
+      <p class="note" data-lt="Demo: rūšys, sezonai ir nuotraukos yra pavyzdiniai, juos pakeisime tikrais.">Demo: varieties, seasons and photos are sample content, to be replaced with the real range.</p>
     </div>
   </div>
 </section>
 
-<section class="band gh" id="greenhouses">
+<section class="band dark" id="house">
   <div class="wrap">
-    <h2 data-lt="Šiltnamiai, šildomi žemės šiluma">Greenhouses heated by the earth</h2>
-    <p class="lead" data-lt="Islandijos geoterminė energija leidžia auginti gėles visus metus su itin mažu anglies pėdsaku.">Iceland's geothermal energy lets us grow all year with a very small carbon footprint.</p>
-    <div class="feat">
-      <div>
-        <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 34c0-8 6-8 6-15s-4-8-4-13M20 34c0-8 6-8 6-15s-4-8-4-13M32 34c0-8 6-8 6-15" fill="none" stroke="#ffb3c1" stroke-width="3" stroke-linecap="round"/></svg>
-        <h3 data-lt="Geoterminis šildymas">Geothermal heat</h3>
-        <p data-lt="Karštas požeminis vanduo šildo šiltnamius net per didžiausius šalčius.">Hot water from underground keeps the greenhouses warm through the hardest frost.</p>
+    <div class="owners">
+      <div class="reveal">
+        <div class="kicker" data-lt="Šeimos namai">The house</div>
+        <h2 data-lt="Šeimos ūkis, vedamas dviejų žmonių">A family house, run by two people</h2>
+        <div class="rule"></div>
+        <p data-lt="Kiekvieną šiltnamį prižiūrime patys: nuo sodinuko iki supakuotos dėžės. Todėl žinome, kada kiekvienas stiebas nuskintas ir kiek ilgai jis džiugins.">We look after every greenhouse ourselves, from seedling to packed box. That's how we know when each stem was cut and how long it will last.</p>
       </div>
-      <div>
-        <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="18" r="8" fill="#ffd98a"/><path d="M20 3v4M20 29v4M5 18h4M31 18h4M9 7l3 3M31 7l-3 3" stroke="#ffd98a" stroke-width="3" stroke-linecap="round"/></svg>
-        <h3 data-lt="Šviesa ištisus metus">Light all year</h3>
-        <p data-lt="Papildomas apšvietimas tamsiaisiais mėnesiais – gėlės žydi ir gruodį.">Grow lights through the dark months, so flowers bloom even in December.</p>
+      <div class="duo reveal">
+        <div class="person"><div class="mono">D</div><h3>Dainius</h3><div class="role" data-lt="Bendrasavininkis · šiltnamiai">Co-owner · greenhouses</div><p data-lt="Klimatas, šiluma ir derliaus planas.">Climate, heat and the harvest plan.</p></div>
+        <div class="person"><div class="mono">I</div><h3>Irma</h3><div class="role" data-lt="Bendrasavininkė · klientai">Co-owner · clients</div><p data-lt="Floristai, viešbučiai ir kiekvienas užsakymas.">Florists, hotels and every single order.</p></div>
       </div>
-      <div>
-        <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4c8 10 10 16 10 21a10 10 0 0 1-20 0c0-5 2-11 10-21z" fill="#9fd4b4"/></svg>
-        <h3 data-lt="Švarus vanduo">Pure water</h3>
-        <p data-lt="Laistome švariu Islandijos vandeniu, o jo perteklių vėl panaudojame.">We water with clean Icelandic water and recirculate what the plants don't use.</p>
-      </div>
-      <div>
-        <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 26h22V12H4zM26 18h6l4 5v3H26z" fill="none" stroke="#ffb3c1" stroke-width="3" stroke-linejoin="round"/><circle cx="11" cy="30" r="3" fill="#ffb3c1"/><circle cx="30" cy="30" r="3" fill="#ffb3c1"/></svg>
-        <h3 data-lt="Pristatymas tą pačią dieną">Same-day delivery</h3>
-        <p data-lt="Nuskinta ryte, pristatyta jums dar tą pačią dieną.">Cut in the morning, delivered to you the same day.</p>
-      </div>
+    </div>
+    <div class="facts reveal">
+      <div><b>1924</b><span data-lt="Islandijoje atsirado pirmasis geoterminiu vandeniu šildomas šiltnamis">the first geothermally heated greenhouse appeared in Iceland</span></div>
+      <div><b data-lt="Pietūs">The south</b><span data-lt="čia įsikūrusi didžioji dalis komercinių šiltnamių">is home to most of the country's commercial greenhouses</span></div>
+      <div><b data-lt="Žalia energija">Clean energy</b><span data-lt="šaltinių vanduo, geoterminis vanduo ir elektra iš hidro bei geoterminių jėgainių">spring water, geothermal water and hydro or geothermal power</span></div>
     </div>
   </div>
 </section>
 
 <section class="band" id="wholesale">
   <div class="wrap">
-    <h2 data-lt="Didmeninė prekyba dideliais kiekiais">Wholesale in large quantities</h2>
-    <p class="lead" data-lt="Nuo kelių dėžių floristui iki tūkstančių stiebų renginiui ar prekybos tinklui. Kaina priklauso nuo rūšies, sezono ir kiekio – paskambinkite ir pasiūlysime.">From a few boxes for a florist to thousands of stems for an event or a retail chain. Price depends on variety, season and volume, so call us for an offer.</p>
-    <div class="tiers">
-      <div class="tier"><div class="qty">100–500</div><div class="unit" data-lt="stiebų · dėžėmis">stems · in boxes</div><p data-lt="Floristams ir gėlių parduotuvėms. Pristatymas reguliariai.">For florists and flower shops. Regular deliveries.</p><a class="btn primary" href="tel:+3547792402" data-lt="Skambinti dėl kainos">Call for price</a></div>
-      <div class="tier hot"><div class="qty">500–5 000</div><div class="unit" data-lt="stiebų · kas savaitę">stems · weekly</div><p data-lt="Prekybos tinklams, viešbučiams ir restoranams. Pastovus kiekis visus metus.">For retail chains, hotels and restaurants. A steady supply all year.</p><a class="btn primary" href="tel:+3547792402" data-lt="Skambinti dėl kainos">Call for price</a></div>
-      <div class="tier"><div class="qty">5 000+</div><div class="unit" data-lt="stiebų · renginiams">stems · for events</div><p data-lt="Vestuvėms, konferencijoms ir šventėms. Spalvas suderiname iš anksto.">For weddings, conferences and celebrations. Colours planned in advance.</p><a class="btn primary" href="tel:+3547792402" data-lt="Skambinti dėl kainos">Call for price</a></div>
+    <div class="head reveal">
+      <div><div class="kicker" data-lt="Didmeninė prekyba">Wholesale</div><h2 data-lt="Dideliais kiekiais">In large quantities</h2></div>
+      <p data-lt="Kaina priklauso nuo rūšies, sezono ir kiekio. Paskambinkite, ir pateiksime pasiūlymą.">Price depends on variety, season and volume. Call us and we'll make you an offer.</p>
     </div>
-    <p class="note" data-lt="Demo: kiekių ribos yra pavyzdinės, pakeisime tikromis.">Demo: volume tiers are sample content, to be replaced with the real terms.</p>
+    <div class="tiers reveal">
+      <div class="tier"><div class="n">100–500</div><div class="u" data-lt="stiebų, dėžėmis">stems, by the box</div><p data-lt="Floristams ir gėlių salonams, su reguliariu pristatymu.">For florists and flower boutiques, with regular delivery.</p><a class="btn dark" href="tel:+3547792402" data-lt="Skambinti dėl kainos">Call for price</a></div>
+      <div class="tier"><div class="n">500–5 000</div><div class="u" data-lt="stiebų kas savaitę">stems weekly</div><p data-lt="Viešbučiams, restoranams ir prekybos tinklams. Pastovus kiekis visus metus.">For hotels, restaurants and retail chains. A steady supply all year.</p><a class="btn dark" href="tel:+3547792402" data-lt="Skambinti dėl kainos">Call for price</a></div>
+      <div class="tier"><div class="n">5 000+</div><div class="u" data-lt="stiebų renginiams">stems for events</div><p data-lt="Vestuvėms, galas vakarams ir konferencijoms. Spalvas suderiname iš anksto.">For weddings, galas and conferences. Colours planned in advance.</p><a class="btn dark" href="tel:+3547792402" data-lt="Skambinti dėl kainos">Call for price</a></div>
+    </div>
+    <p class="note" data-lt="Demo: kiekių ribos pavyzdinės.">Demo: volume tiers are sample content.</p>
   </div>
 </section>
 
-<section class="band" id="inside">
+<section class="band" id="gallery" style="padding-top:0">
   <div class="wrap">
-    <h2 data-lt="Šiltnamių viduje">Inside our greenhouses</h2>
-    <p class="lead" data-lt="Gėlės auga po šviesomis net per tamsiausią Islandijos žiemą, o kiekvieną rytą jos skinamos ir pakuojamos dėžėmis.">Flowers grow under lights even through the darkest Icelandic winter, and every morning they are cut and packed into boxes.</p>
-    <div class="gallery">
-      <figure><img src="https://images.pexels.com/photos/36081125/pexels-photo-36081125/free-photo-of-lush-tulip-greenhouse-interior-view.jpeg?cs=tinysrgb&dpr=1&w=900" alt="Tulips in the greenhouse" loading="lazy"><figcaption data-lt="Tulpės šiltnamyje">Tulips in the greenhouse</figcaption></figure>
-      <figure><img src="https://images.unsplash.com/photo-1529339158623-4f2a1cb93ed3?fm=jpg&q=70&w=900&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="Rows of roses" loading="lazy"><figcaption data-lt="Rožių eilės">Rows of roses</figcaption></figure>
-      <figure><img src="https://images.pexels.com/photos/36081124/pexels-photo-36081124/free-photo-of-vibrant-greenhouse-with-rows-of-tulips.jpeg?cs=tinysrgb&dpr=1&w=900" alt="Tulip rows before bloom" loading="lazy"><figcaption data-lt="Tulpių eilės prieš žydėjimą">Tulip rows before bloom</figcaption></figure>
-      <figure><img src="https://images.unsplash.com/photo-1530062063719-e2d6fe70d7b8?fm=jpg&q=70&w=900&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="Roses ready for cutting" loading="lazy"><figcaption data-lt="Rožės, paruoštos skynimui">Roses ready for cutting</figcaption></figure>
-      <figure><img src="https://images.pexels.com/photos/16678080/pexels-photo-16678080/free-photo-of-plants-in-greenhouse.jpeg?cs=tinysrgb&dpr=1&w=900" alt="Long greenhouse rows" loading="lazy"><figcaption data-lt="Ilgos šiltnamio eilės">Long greenhouse rows</figcaption></figure>
-      <figure><img src="https://images.unsplash.com/photo-1619607736665-d878d6dedf8e?fm=jpg&q=70&w=900&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Red tulips" loading="lazy"><figcaption data-lt="Raudonos tulpės">Red tulips</figcaption></figure>
+    <div class="head reveal"><div><div class="kicker" data-lt="Šiltnamiuose">Under glass</div><h2 data-lt="Galerija">Gallery</h2></div></div>
+    <div class="gallery reveal">
+      <figure><img src="https://images.pexels.com/photos/36081125/pexels-photo-36081125/free-photo-of-lush-tulip-greenhouse-interior-view.jpeg?cs=tinysrgb&dpr=1&w=1200" alt="Tulips in a greenhouse" loading="lazy"><figcaption data-lt="Tulpės šiltnamyje">Tulips under glass</figcaption></figure>
+      <figure><img src="https://images.unsplash.com/photo-1529339158623-4f2a1cb93ed3?fm=jpg&q=75&w=900&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="Rows of roses" loading="lazy"><figcaption data-lt="Rožių eilės">Rows of roses</figcaption></figure>
+      <figure><img src="https://images.pexels.com/photos/36081124/pexels-photo-36081124/free-photo-of-vibrant-greenhouse-with-rows-of-tulips.jpeg?cs=tinysrgb&dpr=1&w=900" alt="Tulip rows" loading="lazy"><figcaption data-lt="Prieš žydėjimą">Before the bloom</figcaption></figure>
+      <figure><img src="https://images.unsplash.com/photo-1725137358947-2eb3d272b185?fm=jpg&q=75&w=900&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Roses" loading="lazy"><figcaption data-lt="Ryto skynimas">Morning cut</figcaption></figure>
+      <figure><img src="https://images.pexels.com/photos/16678080/pexels-photo-16678080/free-photo-of-plants-in-greenhouse.jpeg?cs=tinysrgb&dpr=1&w=900" alt="Greenhouse rows" loading="lazy"><figcaption data-lt="Ilgos eilės">Long rows</figcaption></figure>
+      <figure><img src="https://images.unsplash.com/photo-1619607736665-d878d6dedf8e?fm=jpg&q=75&w=900&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Red tulips" loading="lazy"><figcaption data-lt="Raudonos tulpės">Red tulips</figcaption></figure>
     </div>
-    <p class="note" data-lt="Demo: pavyzdinės nuotraukos iš Unsplash ir Pexels, jas pakeis tikros jūsų šiltnamių nuotraukos.">Demo: sample photos from Unsplash and Pexels, to be replaced with real photos of your greenhouses.</p>
-    <div class="facts">
-      <div><b>1924</b><span data-lt="Islandijoje atsirado pirmasis geoterminiu vandeniu šildomas šiltnamis">the first geothermally heated greenhouse appeared in Iceland</span></div>
-      <div><b data-lt="Pietų Islandija">South Iceland</b><span data-lt="čia įsikūrusi didžioji dalis komercinių šiltnamių">is home to most of the country's commercial greenhouses</span></div>
-      <div><b data-lt="Žalia energija">Clean energy</b><span data-lt="šaltinių vanduo, geoterminis vanduo ir elektra iš hidro bei geoterminių jėgainių">spring water, geothermal water and hydro or geothermal electricity</span></div>
-    </div>
+    <p class="note" data-lt="Demo: pavyzdinės nuotraukos iš Unsplash ir Pexels.">Demo: sample photos from Unsplash and Pexels.</p>
   </div>
 </section>
 
-<section class="band" id="flowers" style="padding-top:0">
-  <div class="wrap">
-    <h2 data-lt="Ką auginame">What we grow</h2>
-    <p class="lead" data-lt="Skintos gėlės didmenomis. Spalvas ir kiekius suderiname telefonu.">Cut flowers wholesale. Colours and quantities agreed by phone.</p>
-    <div class="grid" id="cards"></div>
-    <h3 style="margin-top:44px" data-lt="Žydėjimo kalendorius">Bloom calendar</h3>
-    <div class="row"><span></span><div class="season" id="months" style="margin-top:0"></div></div>
-    <div id="cal"></div>
-    <p class="note" data-lt="Demo: gėlių rūšys ir sezonai yra pavyzdiniai, pakeisime tikrais.">Demo: flower varieties and seasons are sample content, to be replaced with the real range.</p>
-  </div>
-</section>
-
-<section class="band" id="order" style="padding-top:0">
+<section class="band" id="order" style="background:var(--ivory2)">
   <div class="wrap order">
-    <div>
+    <div class="reveal">
+      <div class="kicker" data-lt="Užsakymai">Orders</div>
       <h2 data-lt="Užsakykite telefonu">Order by phone</h2>
-      <p class="lead" data-lt="Greičiausia užsakyti paskambinus: iškart pasakysime, kas šiuo metu žydi, kokia kaina ir kada pristatysime.">The fastest way to order is to call. We'll tell you straight away what's in bloom, the price and when we can deliver.</p>
-      <a class="btn primary big" href="tel:+3547792402" style="margin:6px 0 16px"><span class="nw">+354 779 2402</span></a>
-      <p data-lt="Nepavyksta prisiskambinti? Palikite užklausą, ir mes jums paskambinsime.">Can't get through? Leave a request and we'll call you back.</p>
+      <div class="rule"></div>
+      <p data-lt="Paskambinkite, ir iškart pasakysime, kas šiuo metu žydi, kokia kaina ir kada pristatysime.">Call us and we'll tell you straight away what's in bloom, the price and when we can deliver.</p>
+      <a class="bigphone" href="tel:+3547792402">+354 779 2402</a>
+      <p style="color:var(--soft);font-size:15px" data-lt="Nepavyksta prisiskambinti? Palikite užklausą, ir mes paskambinsime.">Can't get through? Leave a request and we'll call you back.</p>
     </div>
-    <form id="f" novalidate>
+    <form id="f" class="reveal" novalidate>
+      <h3 data-lt="Prašymas paskambinti">Request a call back</h3>
       <div class="two">
-        <label><span data-lt="Vardas">Name</span><input id="nm" required autocomplete="name"></label>
+        <label><span data-lt="Vardas">Name</span><input id="nm" autocomplete="name"></label>
         <label><span data-lt="Įmonė">Company</span><input id="co" autocomplete="organization"></label>
       </div>
       <div class="two">
-        <label><span data-lt="El. paštas">Email</span><input id="em" type="email" required autocomplete="email"></label>
         <label><span data-lt="Telefonas">Phone</span><input id="ph" type="tel" autocomplete="tel"></label>
+        <label><span data-lt="El. paštas">Email</span><input id="em" type="email" autocomplete="email"></label>
       </div>
       <div class="two">
         <label><span data-lt="Gėlės">Flowers</span><select id="fl"></select></label>
         <label><span data-lt="Kiekis (stiebų)">Quantity (stems)</span><input id="qt" type="number" min="100" step="100" value="500"></label>
       </div>
       <label><span data-lt="Žinutė">Message</span><textarea id="ms"></textarea></label>
-      <button class="btn primary" type="submit" data-lt="Prašau paskambinti">Please call me back</button>
+      <button class="btn dark" type="submit" data-lt="Prašau paskambinti">Please call me back</button>
       <div class="ok" id="ok" role="status"></div>
     </form>
   </div>
 </section>
 
 <section class="band contact" id="contact">
-  <div class="wrap">
-    <div>
-      <p style="font-size:18px;margin-bottom:4px" data-lt="Gėlių užsakymai – skambinkite Dainiui ir Irmai">Flower orders – call Dainius and Irma</p>
-      <a class="phone" href="tel:+3547792402">+354 779 2402</a>
-      <p style="margin-top:8px" data-lt="Islandija · šiltnamiai atviri lankytojams pagal susitarimą">Iceland · greenhouse visits by appointment</p>
-    </div>
-    <a class="btn" href="tel:+3547792402" data-lt="Skambinti dabar">Call now</a>
+  <img src="https://images.unsplash.com/photo-1529339158623-4f2a1cb93ed3?fm=jpg&q=70&w=1600&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="" loading="lazy">
+  <div class="wrap in reveal">
+    <div class="kicker" style="color:var(--blush)" data-lt="Gėlių užsakymai">Flower orders</div>
+    <a class="bigphone" href="tel:+3547792402">+354 779 2402</a>
+    <p style="margin:0 auto 26px;color:#e6dfd2" data-lt="Dainius ir Irma · Islandija · šiltnamius galima aplankyti iš anksto susitarus">Dainius &amp; Irma · Iceland · greenhouse visits by appointment</p>
+    <a class="btn light" href="tel:+3547792402" data-lt="Skambinti dabar">Call now</a>
   </div>
 </section>
 
-<footer class="band" style="padding-block:24px">
-  <div class="wrap">
-    <span>© 2026 Dainius &amp; Irma</span>
-    <span class="demo" data-lt="Svetainės demo versija – koncepcija klientui">Website demo – concept for client review</span>
-  </div>
+<footer>
+  <div class="wrap"><span>© 2026 Dainius &amp; Irma</span><span data-lt="Svetainės demo versija – koncepcija klientui">Website demo – concept for client review</span></div>
 </footer>
 
-<a class="fab" href="tel:+3547792402" aria-label="Call +354 779 2402"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="#fff"/></svg><span data-lt="Užsakyti">Order</span></a>
+<a class="fab" href="tel:+3547792402" aria-label="Call +354 779 2402"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="currentColor"/></svg><span data-lt="Užsakyti">Order</span></a>
 
 <script>
 {
 const flowers=[
- {en:"Tulips",lt:"Tulpės",c:"#ff5a4e",img:"https://images.unsplash.com/photo-1619607736665-d878d6dedf8e?fm=jpg&q=70&w=900&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",den:"Classic and bright, our winter favourite.",dlt:"Klasika ir ryškios spalvos, mūsų žiemos favoritės.",m:[0,1,2,3,4,11]},
- {en:"Roses",lt:"Rožės",c:"#e2335f",img:"https://images.unsplash.com/photo-1725137358947-2eb3d272b185?fm=jpg&q=70&w=900&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",den:"Long stems, deep colours, for bouquets and events.",dlt:"Ilgi stiebai, sodrios spalvos puokštėms ir renginiams.",m:[2,3,4,5,6,7,8,9,10]},
- {en:"Chrysanthemums",lt:"Chrizantemos",c:"#ffb347",den:"Hardy and long-lasting in the vase.",dlt:"Atsparios ir ilgai išsilaiko vazoje.",m:[7,8,9,10,11]},
- {en:"Lilies",lt:"Lelijos",c:"#ffb3c1",den:"Fragrant blooms for hotels and weddings.",dlt:"Kvapnūs žiedai viešbučiams ir vestuvėms.",m:[3,4,5,6,7,8]},
- {en:"Gerberas",lt:"Gerberos",c:"#ff8a3d",den:"Cheerful colours, sold by the box.",dlt:"Linksmos spalvos, parduodamos dėžėmis.",m:[1,2,3,4,5,6,7,8,9]},
- {en:"Carnations",lt:"Gvazdikai",c:"#d94a8c",den:"Very long vase life, great value in volume.",dlt:"Ilgai išsilaiko vazoje, apsimoka dideliais kiekiais.",m:[0,1,2,3,4,5,6,7,8,9,10,11]}
+ {en:"Roses",lt:"Rožės",m:[0,1,2,3,4,5,6,7,8,9,10,11]},
+ {en:"Tulips",lt:"Tulpės",m:[0,1,2,3,4,11]},
+ {en:"Lilies",lt:"Lelijos",m:[3,4,5,6,7,8]},
+ {en:"Chrysanthemums",lt:"Chrizantemos",m:[7,8,9,10,11]}
 ];
-const monthsEn=["J","F","M","A","M","J","J","A","S","O","N","D"],monthsLt=["S","V","K","B","G","B","L","R","R","S","L","G"];
+const mEn=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],mLt=["Sau","Vas","Kov","Bal","Geg","Bir","Lie","Rgp","Rgs","Spa","Lap","Grd"];
 let lang="en";
-const flowerSvg=c=>`<svg viewBox="0 0 300 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="170" fill="${c}22"/><rect y="130" width="300" height="40" fill="#14402f22"/>${[40,95,150,205,260].map((x,i)=>`<g transform="translate(${x} ${150-(i%2)*14})"><path d="M0 0v-70" stroke="#3f8a5c" stroke-width="4"/><path d="M0-30q-20-8-24-30q18 6 24 26z" fill="#4f9b6a"/><path d="M-14-72q0-24 14-30q14 6 14 30q-14 12-28 0z" fill="${c}"/><path d="M0-102q8 10 0 30" fill="#fff" opacity=".25"/></g>`).join('')}</svg>`;
+const els=[...document.querySelectorAll('[data-lt]')];els.forEach(e=>e.dataset.en=e.textContent);
+const hEls=[...document.querySelectorAll('[data-html-lt]')];hEls.forEach(e=>e.dataset.enh=e.innerHTML);
 function render(){
-  document.getElementById('cards').innerHTML=flowers.map(f=>`<article class="card">${f.img?`<img src="${f.img}" alt="${f.en}" loading="lazy">`:flowerSvg(f.c)}<div class="in"><h3>${lang=="en"?f.en:f.lt}</h3><p class="meta">${lang=="en"?f.den:f.dlt}</p></div><div class="call"><a href="tel:+3547792402">${lang=="en"?"Call to order":"Skambinti užsakyti"} →</a></div></article>`).join('');
-  document.getElementById('months').innerHTML=(lang=="en"?monthsEn:monthsLt).map(m=>`<span>${m}</span>`).join('');
-  document.getElementById('cal').innerHTML=flowers.map(f=>`<div class="row"><span style="font-size:14px;font-weight:600">${lang=="en"?f.en:f.lt}</span><div class="season" style="margin-top:0">${Array.from({length:12},(_,i)=>`<div class="track">${f.m.includes(i)?'<div class="bar" style="width:100%"></div>':''}</div>`).join('')}</div></div>`).join('');
+  const M=lang=="en"?mEn:mLt;
+  document.getElementById('months').innerHTML='<span></span>'+M.map(m=>`<span>${m}</span>`).join('');
+  document.getElementById('cal').innerHTML=flowers.map(f=>`<div class="frow"><b>${lang=="en"?f.en:f.lt}</b>${M.map((_,i)=>`<div class="dot${f.m.includes(i)?' on':''}"></div>`).join('')}</div>`).join('');
   document.getElementById('fl').innerHTML=flowers.map(f=>`<option>${lang=="en"?f.en:f.lt}</option>`).join('')+`<option>${lang=="en"?"Mixed":"Mišrios"}</option>`;
 }
-const els=[...document.querySelectorAll('[data-lt]')];
-els.forEach(e=>e.dataset.en=e.textContent);
 function setLang(l){
   lang=l;document.documentElement.lang=l;
   els.forEach(e=>e.textContent=l=="en"?e.dataset.en:e.dataset.lt);
+  hEls.forEach(e=>e.innerHTML=l=="en"?e.dataset.enh:e.dataset.htmlLt);
   document.getElementById('btnEn').setAttribute('aria-pressed',l=="en");
   document.getElementById('btnLt').setAttribute('aria-pressed',l=="lt");
-  render();
-  try{localStorage.setItem('di-lang',l)}catch(e){}
+  render();try{localStorage.setItem('di-lang',l)}catch(e){}
 }
 document.getElementById('btnEn').addEventListener('click',()=>setLang('en'));
 document.getElementById('btnLt').addEventListener('click',()=>setLang('lt'));
-/* tulip bed in hero */
-const bed=document.getElementById('bed');const cols=["#ff5a4e","#ffb3c1","#e2335f","#ffd98a"];let s="";
-for(let x=20;x<1440;x+=34){const y=600+((x*7)%18);s+=`<use href="#tulip" x="${x}" y="${y}" fill="${cols[(x/34|0)%4]}"/>`}
-bed.innerHTML=s;
+const nav=document.getElementById('nav');
+const onScroll=()=>nav.classList.toggle('solid',window.scrollY>window.innerHeight*.6);
+window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 document.getElementById('f').addEventListener('submit',e=>{
   e.preventDefault();
-  const nm=document.getElementById('nm').value.trim(),em=document.getElementById('em').value.trim(),ok=document.getElementById('ok');
+  const nm=document.getElementById('nm').value.trim(),ph=document.getElementById('ph').value.trim(),ok=document.getElementById('ok');
   ok.classList.add('show');
-  if(!nm||!/^\S+@\S+\.\S+$/.test(em)){ok.style.background="#ffe3e0";ok.style.color="#8a1c13";ok.textContent=lang=="en"?"Please enter your name and a valid email.":"Įveskite vardą ir teisingą el. paštą.";return}
-  ok.style.background="";ok.style.color="";
-  ok.textContent=(lang=="en"?"Thanks, ":"Ačiū, ")+nm+(lang=="en"?"! This is a demo, so nothing was sent. On the live site, Irma would receive your request.":"! Tai demo versija, todėl niekas neišsiųsta. Tikroje svetainėje užklausa pasiektų Irmą.");
+  if(!nm||ph.replace(/\D/g,'').length<6){ok.textContent=lang=="en"?"Please enter your name and phone number.":"Įveskite vardą ir telefono numerį.";return}
+  ok.textContent=(lang=="en"?"Thank you, ":"Ačiū, ")+nm+(lang=="en"?". This is a demo, so nothing was sent. On the live site, Irma would call you back.":". Tai demo versija, todėl niekas neišsiųsta. Tikroje svetainėje Irma jums paskambintų.");
 });
 let saved="en";try{saved=localStorage.getItem('di-lang')||"en"}catch(e){}
 setLang(saved);
