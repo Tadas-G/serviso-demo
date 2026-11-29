@@ -90,6 +90,13 @@ nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:12px m
 .card .call a{color:var(--accent);font-weight:600;text-decoration:none;display:inline-flex;min-height:44px;align-items:center}
 .fab{position:fixed;right:16px;bottom:16px;z-index:20;display:flex;align-items:center;gap:8px;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;padding:0 20px;min-height:56px;border-radius:99px;box-shadow:0 8px 24px #0005}
 footer{padding-bottom:88px!important}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:16px;margin-top:28px}
+.gallery figure{margin:0;border-radius:18px;overflow:hidden;background:var(--panel);border:1px solid var(--line)}
+.gallery svg{display:block;width:100%;height:240px}
+.gallery figcaption{padding:12px 16px;font-size:15px;font-weight:500}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:16px;margin-top:28px;border-top:1px solid var(--line);padding-top:22px}
+.facts b{display:block;font-family:Fraunces,serif;font-size:30px;line-height:1.1;margin-bottom:4px}
+.facts span{color:var(--soft);font-size:15px}
 /* calendar */
 .season{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;margin-top:26px}
 .season span{font-size:13px;text-align:center;color:var(--soft)}
@@ -128,6 +135,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
     <div class="links">
       <a href="#about" data-lt="Apie mus">About</a>
       <a href="#greenhouses" data-lt="Šiltnamiai">Greenhouses</a>
+      <a href="#inside" data-lt="Galerija">Gallery</a>
       <a href="#flowers" data-lt="Gėlės">Flowers</a>
       <a href="#wholesale" data-lt="Didmena">Wholesale</a>
       <a href="#contact" data-lt="Kontaktai">Contact</a>
@@ -252,6 +260,40 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
   </div>
 </section>
 
+<section class="band" id="inside">
+  <div class="wrap">
+    <h2 data-lt="Šiltnamių viduje">Inside our greenhouses</h2>
+    <p class="lead" data-lt="Gėlės auga po šviesomis net per tamsiausią Islandijos žiemą, o kiekvieną rytą jos skinamos ir pakuojamos dėžėmis.">Flowers grow under lights even through the darkest Icelandic winter, and every morning they are cut and packed into boxes.</p>
+    <div class="gallery">
+      <figure><svg viewBox="0 0 400 280" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs><linearGradient id="gi1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1d3a"/><stop offset="1" stop-color="#5b3a55"/></linearGradient></defs>
+        <rect width="400" height="280" fill="url(#gi1)"/>
+        <path d="M0 40 L200 0 L400 40" fill="none" stroke="#ffffff33" stroke-width="2"/>
+                <g id="lamps"></g>
+        <rect y="170" width="400" height="110" fill="#1d3a2c"/>
+        <g id="roses"></g>
+      </svg><figcaption data-lt="Rožių eilės po augimo lempomis">Rows of roses under grow lights</figcaption></figure>
+      <figure><svg viewBox="0 0 400 280" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <rect width="400" height="280" fill="#dff0e6"/>
+        <path d="M0 60 L200 10 L400 60 L400 280 L0 280Z" fill="#eef8f1"/>
+        <path d="M40 60v220M120 40v240M200 10v270M280 40v240M360 60v220" stroke="#ffffff" stroke-width="3"/>
+        <g id="tulips"></g>
+      </svg><figcaption data-lt="Tulpių lysvės dienos šviesoje">Tulip beds in daylight</figcaption></figure>
+      <figure><svg viewBox="0 0 400 280" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <rect width="400" height="280" fill="#e9e4dc"/>
+        <rect y="200" width="400" height="80" fill="#c9bfae"/>
+        <g id="boxes"></g>
+      </svg><figcaption data-lt="Pakavimas didmeniniams užsakymams">Packing for wholesale orders</figcaption></figure>
+    </div>
+    <p class="note" data-lt="Demo: iliustracijos laikinos, jas pakeis tikros jūsų šiltnamių nuotraukos.">Demo: illustrations are placeholders, to be replaced with real photos of your greenhouses.</p>
+    <div class="facts">
+      <div><b>1924</b><span data-lt="Islandijoje atsirado pirmasis geoterminiu vandeniu šildomas šiltnamis">the first geothermally heated greenhouse appeared in Iceland</span></div>
+      <div><b data-lt="Pietų Islandija">South Iceland</b><span data-lt="čia įsikūrusi didžioji dalis komercinių šiltnamių">is home to most of the country's commercial greenhouses</span></div>
+      <div><b data-lt="Žalia energija">Clean energy</b><span data-lt="šaltinių vanduo, geoterminis vanduo ir elektra iš hidro bei geoterminių jėgainių">spring water, geothermal water and hydro or geothermal electricity</span></div>
+    </div>
+  </div>
+</section>
+
 <section class="band" id="flowers" style="padding-top:0">
   <div class="wrap">
     <h2 data-lt="Ką auginame">What we grow</h2>
@@ -347,6 +389,13 @@ document.getElementById('btnLt').addEventListener('click',()=>setLang('lt'));
 const bed=document.getElementById('bed');const cols=["#ff5a4e","#ffb3c1","#e2335f","#ffd98a"];let s="";
 for(let x=20;x<1440;x+=34){const y=600+((x*7)%18);s+=`<use href="#tulip" x="${x}" y="${y}" fill="${cols[(x/34|0)%4]}"/>`}
 bed.innerHTML=s;
+/* gallery scenes */
+{let l="",r="",t="",b="";
+for(let i=0;i<6;i++){const x=20+i*70;l+=`<rect x="${x}" y="70" width="44" height="8" rx="3" fill="#ffd9f5"/><path d="M${x} 78 L${x-20} 175 L${x+64} 175 L${x+44} 78Z" fill="#ff9be0" opacity=".14"/>`}
+for(let row=0;row<3;row++){const y=185+row*30,sc=1-row*.0;for(let x=10+row*12;x<400;x+=22){r+=`<path d="M${x} ${y+30}v-28" stroke="#3f8a5c" stroke-width="2"/><circle cx="${x}" cy="${y}" r="${6+row}" fill="${["#e2335f","#ff5a4e","#c41f4a"][(x+row)%3]}"/>`}}
+for(let row=0;row<4;row++){const y=150+row*34;t+=`<rect x="0" y="${y+18}" width="400" height="12" fill="#6b4f3a" opacity=".5"/>`;for(let x=8+(row%2)*10;x<400;x+=20){t+=`<path d="M${x} ${y+20}v-22" stroke="#4f9b6a" stroke-width="2.5"/><path d="M${x-5} ${y-2}q0-10 5-12q5 2 5 12q-5 4-10 0z" fill="${["#ff5a4e","#ffb3c1","#ffd98a","#d94a8c"][(x/20+row|0)%4]}"/>`}}
+for(let i=0;i<5;i++){const x=20+i*76;for(let k=0;k<3;k++){const y=200-k*44;b+=`<rect x="${x}" y="${y-40}" width="66" height="40" fill="#b88a5a"/><rect x="${x}" y="${y-40}" width="66" height="8" fill="#9c7246"/>${k==2?Array.from({length:6},(_,j)=>`<circle cx="${x+8+j*10}" cy="${y-46}" r="6" fill="${["#ff5a4e","#e2335f","#ffb3c1"][(i+j)%3]}"/>`).join(''):''}`}}
+document.getElementById('lamps').innerHTML=l;document.getElementById('roses').innerHTML=r;document.getElementById('tulips').innerHTML=t;document.getElementById('boxes').innerHTML=b;}
 document.getElementById('f').addEventListener('submit',e=>{
   e.preventDefault();
   const nm=document.getElementById('nm').value.trim(),em=document.getElementById('em').value.trim(),ok=document.getElementById('ok');
