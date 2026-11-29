@@ -76,6 +76,20 @@ nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:12px m
 .card .in{padding:16px 18px 20px}
 .card .meta{color:var(--soft);font-size:14px}
 .note{font-size:13px;color:var(--soft);margin-top:14px}
+.navcall{background:var(--accent);color:#fff;text-decoration:none;font-weight:600;font-size:14px;padding:0 16px;min-height:40px;display:inline-flex;align-items:center;border-radius:99px}
+.btn.big{min-height:56px;font-size:18px;padding:0 26px}
+.nw{white-space:nowrap}
+.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:16px;margin-top:28px}
+.tier{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:6px}
+.tier.hot{background:var(--green);color:var(--snow);border-color:var(--green)}
+.tier.hot .unit{color:#c9dbd1}
+.qty{font-family:Fraunces,serif;font-size:clamp(34px,4vw,44px);font-weight:700;line-height:1.05;white-space:nowrap}
+.unit{color:var(--soft);font-size:15px;margin-bottom:6px}
+.tier p{flex:1}.tier .btn{align-self:flex-start}
+.card .call{margin-top:auto;padding:0 18px 18px}
+.card .call a{color:var(--accent);font-weight:600;text-decoration:none;display:inline-flex;min-height:44px;align-items:center}
+.fab{position:fixed;right:16px;bottom:16px;z-index:20;display:flex;align-items:center;gap:8px;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;padding:0 20px;min-height:56px;border-radius:99px;box-shadow:0 8px 24px #0005}
+footer{padding-bottom:88px!important}
 /* calendar */
 .season{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;margin-top:26px}
 .season span{font-size:13px;text-align:center;color:var(--soft)}
@@ -100,7 +114,7 @@ footer{background:#0a1813;color:#a9bdb3;font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 .demo{display:inline-block;background:#ffffff1a;border:1px dashed #ffffff55;border-radius:99px;padding:4px 12px;font-size:13px}
 @media(max-width:860px){.owners,.order{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.links{display:none}.duo,.two{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:84px minmax(0,1fr)}.season span:nth-child(even){visibility:hidden}.heroText p{font-size:16px}.hero svg{height:560px}}
+@media(max-width:600px){.links{display:none}.navcall{display:none}.duo,.two{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:84px minmax(0,1fr)}.season span:nth-child(even){visibility:hidden}.heroText p{font-size:16px}.hero svg{height:560px}}
 </style>
 </head>
 <body>
@@ -115,9 +129,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
       <a href="#about" data-lt="Apie mus">About</a>
       <a href="#greenhouses" data-lt="Šiltnamiai">Greenhouses</a>
       <a href="#flowers" data-lt="Gėlės">Flowers</a>
-      <a href="#order" data-lt="Užsakymai">Wholesale</a>
+      <a href="#wholesale" data-lt="Didmena">Wholesale</a>
       <a href="#contact" data-lt="Kontaktai">Contact</a>
     </div>
+    <a class="navcall" href="tel:+3547792402" data-lt="Skambinti">Call</a>
     <div class="lang" role="group" aria-label="Language">
       <button id="btnEn" aria-pressed="true">EN</button>
       <button id="btnLt" aria-pressed="false">LT</button>
@@ -162,11 +177,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
     <g id="bed"></g>
   </svg>
   <div class="heroText">
-    <h1 data-lt="Šviežios gėlės iš Islandijos šiltnamių">Fresh flowers from Iceland's greenhouses</h1>
-    <p data-lt="Dainius ir Irma augina gėles ištisus metus geoterminiais šiltnamiais šildomuose ūkiuose. Tiesiai iš šiltnamio – floristams, parduotuvėms ir renginiams.">Dainius and Irma grow flowers all year round in geothermally heated greenhouses. Straight from the glasshouse to florists, shops and events.</p>
+    <h1 data-lt="Rožės, tulpės ir kitos gėlės dideliais kiekiais">Roses, tulips and more, in large quantities</h1>
+    <p data-lt="Dainius ir Irma ištisus metus augina gėles Islandijos geoterminiuose šiltnamiuose ir parduoda jas didmenomis – floristams, parduotuvėms, viešbučiams ir renginiams. Užsakymai telefonu.">Dainius and Irma grow flowers all year round in Iceland's geothermal greenhouses and sell them wholesale to florists, shops, hotels and events. Orders by phone.</p>
     <div class="cta">
-      <a class="btn primary" href="#order" data-lt="Užsakyti didmeniškai">Order wholesale</a>
-      <a class="btn ghost" href="tel:+3547792402">+354 779 2402</a>
+      <a class="btn primary big" href="tel:+3547792402"><span data-lt="Skambinkite užsakyti">Call to order</span>&nbsp;·&nbsp;<span class="nw">+354 779 2402</span></a>
+      <a class="btn ghost" href="#wholesale" data-lt="Didmeninė prekyba">Wholesale info</a>
     </div>
   </div>
 </header>
@@ -224,10 +239,23 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
   </div>
 </section>
 
-<section class="band" id="flowers">
+<section class="band" id="wholesale">
+  <div class="wrap">
+    <h2 data-lt="Didmeninė prekyba dideliais kiekiais">Wholesale in large quantities</h2>
+    <p class="lead" data-lt="Nuo kelių dėžių floristui iki tūkstančių stiebų renginiui ar prekybos tinklui. Kaina priklauso nuo rūšies, sezono ir kiekio – paskambinkite ir pasiūlysime.">From a few boxes for a florist to thousands of stems for an event or a retail chain. Price depends on variety, season and volume, so call us for an offer.</p>
+    <div class="tiers">
+      <div class="tier"><div class="qty">100–500</div><div class="unit" data-lt="stiebų · dėžėmis">stems · in boxes</div><p data-lt="Floristams ir gėlių parduotuvėms. Pristatymas reguliariai.">For florists and flower shops. Regular deliveries.</p><a class="btn primary" href="tel:+3547792402" data-lt="Skambinti dėl kainos">Call for price</a></div>
+      <div class="tier hot"><div class="qty">500–5 000</div><div class="unit" data-lt="stiebų · kas savaitę">stems · weekly</div><p data-lt="Prekybos tinklams, viešbučiams ir restoranams. Pastovus kiekis visus metus.">For retail chains, hotels and restaurants. A steady supply all year.</p><a class="btn primary" href="tel:+3547792402" data-lt="Skambinti dėl kainos">Call for price</a></div>
+      <div class="tier"><div class="qty">5 000+</div><div class="unit" data-lt="stiebų · renginiams">stems · for events</div><p data-lt="Vestuvėms, konferencijoms ir šventėms. Spalvas suderiname iš anksto.">For weddings, conferences and celebrations. Colours planned in advance.</p><a class="btn primary" href="tel:+3547792402" data-lt="Skambinti dėl kainos">Call for price</a></div>
+    </div>
+    <p class="note" data-lt="Demo: kiekių ribos yra pavyzdinės, pakeisime tikromis.">Demo: volume tiers are sample content, to be replaced with the real terms.</p>
+  </div>
+</section>
+
+<section class="band" id="flowers" style="padding-top:0">
   <div class="wrap">
     <h2 data-lt="Ką auginame">What we grow</h2>
-    <p class="lead" data-lt="Skinamos gėlės floristams, parduotuvėms, viešbučiams ir renginiams.">Cut flowers for florists, shops, hotels and events.</p>
+    <p class="lead" data-lt="Skintos gėlės didmenomis. Spalvas ir kiekius suderiname telefonu.">Cut flowers wholesale. Colours and quantities agreed by phone.</p>
     <div class="grid" id="cards"></div>
     <h3 style="margin-top:44px" data-lt="Žydėjimo kalendorius">Bloom calendar</h3>
     <div class="row"><span></span><div class="season" id="months" style="margin-top:0"></div></div>
@@ -239,10 +267,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 <section class="band" id="order" style="padding-top:0">
   <div class="wrap order">
     <div>
-      <h2 data-lt="Didmeninis užsakymas">Wholesale orders</h2>
-      <p class="lead" data-lt="Floristams, parduotuvėms ir renginių organizatoriams. Užpildykite formą, ir Irma susisieks su jumis dėl kainų bei pristatymo.">For florists, shops and event planners. Fill in the form and Irma will get back to you with prices and delivery times.</p>
-      <p data-lt="Skubu? Skambinkite tiesiai:">In a hurry? Call us directly:</p>
-      <p><a href="tel:+3547792402" style="font-weight:600;font-size:20px;white-space:nowrap">+354 779 2402</a></p>
+      <h2 data-lt="Užsakykite telefonu">Order by phone</h2>
+      <p class="lead" data-lt="Greičiausia užsakyti paskambinus: iškart pasakysime, kas šiuo metu žydi, kokia kaina ir kada pristatysime.">The fastest way to order is to call. We'll tell you straight away what's in bloom, the price and when we can deliver.</p>
+      <a class="btn primary big" href="tel:+3547792402" style="margin:6px 0 16px"><span class="nw">+354 779 2402</span></a>
+      <p data-lt="Nepavyksta prisiskambinti? Palikite užklausą, ir mes jums paskambinsime.">Can't get through? Leave a request and we'll call you back.</p>
     </div>
     <form id="f" novalidate>
       <div class="two">
@@ -255,10 +283,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
       </div>
       <div class="two">
         <label><span data-lt="Gėlės">Flowers</span><select id="fl"></select></label>
-        <label><span data-lt="Kiekis (stiebų)">Quantity (stems)</span><input id="qt" type="number" min="50" step="50" value="200"></label>
+        <label><span data-lt="Kiekis (stiebų)">Quantity (stems)</span><input id="qt" type="number" min="100" step="100" value="500"></label>
       </div>
       <label><span data-lt="Žinutė">Message</span><textarea id="ms"></textarea></label>
-      <button class="btn primary" type="submit" data-lt="Siųsti užklausą">Send request</button>
+      <button class="btn primary" type="submit" data-lt="Prašau paskambinti">Please call me back</button>
       <div class="ok" id="ok" role="status"></div>
     </form>
   </div>
@@ -267,11 +295,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 <section class="band contact" id="contact">
   <div class="wrap">
     <div>
-      <p style="font-size:18px;margin-bottom:4px" data-lt="Skambinkite Dainiui ir Irmai">Call Dainius and Irma</p>
+      <p style="font-size:18px;margin-bottom:4px" data-lt="Gėlių užsakymai – skambinkite Dainiui ir Irmai">Flower orders – call Dainius and Irma</p>
       <a class="phone" href="tel:+3547792402">+354 779 2402</a>
       <p style="margin-top:8px" data-lt="Islandija · šiltnamiai atviri lankytojams pagal susitarimą">Iceland · greenhouse visits by appointment</p>
     </div>
-    <a class="btn" href="#order" data-lt="Pateikti užsakymą">Place an order</a>
+    <a class="btn" href="tel:+3547792402" data-lt="Skambinti dabar">Call now</a>
   </div>
 </section>
 
@@ -282,19 +310,23 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
   </div>
 </footer>
 
+<a class="fab" href="tel:+3547792402" aria-label="Call +354 779 2402"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="#fff"/></svg><span data-lt="Užsakyti">Order</span></a>
+
 <script>
 {
 const flowers=[
  {en:"Tulips",lt:"Tulpės",c:"#ff5a4e",den:"Classic and bright, our winter favourite.",dlt:"Klasika ir ryškios spalvos, mūsų žiemos favoritės.",m:[0,1,2,3,4,11]},
  {en:"Roses",lt:"Rožės",c:"#e2335f",den:"Long stems, deep colours, for bouquets and events.",dlt:"Ilgi stiebai, sodrios spalvos puokštėms ir renginiams.",m:[2,3,4,5,6,7,8,9,10]},
  {en:"Chrysanthemums",lt:"Chrizantemos",c:"#ffb347",den:"Hardy and long-lasting in the vase.",dlt:"Atsparios ir ilgai išsilaiko vazoje.",m:[7,8,9,10,11]},
- {en:"Lilies",lt:"Lelijos",c:"#ffb3c1",den:"Fragrant blooms for hotels and weddings.",dlt:"Kvapnūs žiedai viešbučiams ir vestuvėms.",m:[3,4,5,6,7,8]}
+ {en:"Lilies",lt:"Lelijos",c:"#ffb3c1",den:"Fragrant blooms for hotels and weddings.",dlt:"Kvapnūs žiedai viešbučiams ir vestuvėms.",m:[3,4,5,6,7,8]},
+ {en:"Gerberas",lt:"Gerberos",c:"#ff8a3d",den:"Cheerful colours, sold by the box.",dlt:"Linksmos spalvos, parduodamos dėžėmis.",m:[1,2,3,4,5,6,7,8,9]},
+ {en:"Carnations",lt:"Gvazdikai",c:"#d94a8c",den:"Very long vase life, great value in volume.",dlt:"Ilgai išsilaiko vazoje, apsimoka dideliais kiekiais.",m:[0,1,2,3,4,5,6,7,8,9,10,11]}
 ];
 const monthsEn=["J","F","M","A","M","J","J","A","S","O","N","D"],monthsLt=["S","V","K","B","G","B","L","R","R","S","L","G"];
 let lang="en";
 const flowerSvg=c=>`<svg viewBox="0 0 300 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="170" fill="${c}22"/><rect y="130" width="300" height="40" fill="#14402f22"/>${[40,95,150,205,260].map((x,i)=>`<g transform="translate(${x} ${150-(i%2)*14})"><path d="M0 0v-70" stroke="#3f8a5c" stroke-width="4"/><path d="M0-30q-20-8-24-30q18 6 24 26z" fill="#4f9b6a"/><path d="M-14-72q0-24 14-30q14 6 14 30q-14 12-28 0z" fill="${c}"/><path d="M0-102q8 10 0 30" fill="#fff" opacity=".25"/></g>`).join('')}</svg>`;
 function render(){
-  document.getElementById('cards').innerHTML=flowers.map(f=>`<article class="card">${flowerSvg(f.c)}<div class="in"><h3>${lang=="en"?f.en:f.lt}</h3><p class="meta">${lang=="en"?f.den:f.dlt}</p></div></article>`).join('');
+  document.getElementById('cards').innerHTML=flowers.map(f=>`<article class="card">${flowerSvg(f.c)}<div class="in"><h3>${lang=="en"?f.en:f.lt}</h3><p class="meta">${lang=="en"?f.den:f.dlt}</p></div><div class="call"><a href="tel:+3547792402">${lang=="en"?"Call to order":"Skambinti užsakyti"} →</a></div></article>`).join('');
   document.getElementById('months').innerHTML=(lang=="en"?monthsEn:monthsLt).map(m=>`<span>${m}</span>`).join('');
   document.getElementById('cal').innerHTML=flowers.map(f=>`<div class="row"><span style="font-size:14px;font-weight:600">${lang=="en"?f.en:f.lt}</span><div class="season" style="margin-top:0">${Array.from({length:12},(_,i)=>`<div class="track">${f.m.includes(i)?'<div class="bar" style="width:100%"></div>':''}</div>`).join('')}</div></div>`).join('');
   document.getElementById('fl').innerHTML=flowers.map(f=>`<option>${lang=="en"?f.en:f.lt}</option>`).join('')+`<option>${lang=="en"?"Mixed":"Mišrios"}</option>`;
